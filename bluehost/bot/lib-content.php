@@ -39,10 +39,9 @@ return [
     ],
 
     'start' => [
-      // The English intro video has English captions, so Persian users get the knight
-      // poster; the admin can add the Persian AI video as the welcome video (/videos).
-      'photo' => 'lord-of-chart-knight.jpg',
-      'text' => "🚨 سرمایه شما همین حالا در خطر است\n\n📉 بیشتر معامله‌گرها ضرر می‌کنند و هیچ‌وقت نمی‌فهمند چرا.\n\n🎬 ویدیوی زیر را تا انتها ببینید تا بدانید Lord of Chart 🤖👑 چطور بازی را به نفع شما برمی‌گرداند 📈\n\n👇👇👇",
+      // The Lord of Chart motion with Persian captions and a Persian voiceover.
+      'photo' => 'lord-of-chart-intro-fa.mp4',
+      'text' => "🚨 سرمایه شما همین حالا در خطر است\n\n📉 بیشتر معامله‌گرها ضرر می‌کنند و هیچ‌وقت نمی‌فهمند چرا.\n\n🎬 این ویدیو را تا انتها ببینید تا بدانید Lord of Chart 🤖👑 چطور بازی را به نفع شما برمی‌گرداند 📈\n\n👇👇👇",
       'menu_delay' => 25,
       'menu_text' => "🔥 آماده‌اید Lord of Chart 🤖 به‌جای شما معامله کند؟\n\nاز دکمه‌های زیر انتخاب کنید 👇",
     ],
