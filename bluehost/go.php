@@ -4,7 +4,10 @@
 // tg://join opens the installed app without loading t.me. On Android an
 // intent:// link is used instead, which in-app browsers (WebViews) of ad apps
 // are more likely to hand over to Telegram than a bare tg:// link.
-$invite = 'CI6bbCVc3M4xZjJk';
+// ?c=loc (the Lord of Chart landing at /lord): the Lord of Chart signal channel instead
+// of the main channel. The outcome beacon carries it as source "loc".
+$loc = ($_GET['c'] ?? $_POST['c'] ?? '') === 'loc';
+$invite = $loc ? 'Wdv39t-7LFc1OWVk' : 'CI6bbCVc3M4xZjJk';
 $tme = 'https://t.me/+' . $invite;
 $dir = dirname(__DIR__, 2) . '/montana-stats';
 if (!is_dir($dir)) @mkdir($dir, 0755, true);
@@ -16,7 +19,7 @@ $clean = fn($s) => str_replace(["\t", "\n", "\r"], ' ', $s);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $o = $_POST['o'] ?? '';
   if (in_array($o, ['open', 'stuck'], true)) {
-    $src = ($_POST['l'] ?? '') !== '1' ? 'main' : (($_POST['m'] ?? '') === '1' ? 'mentor' : 'lead');
+    $src = $loc ? 'loc' : (($_POST['l'] ?? '') !== '1' ? 'main' : (($_POST['m'] ?? '') === '1' ? 'mentor' : 'lead'));
     @file_put_contents($dir . '/go.log', date('Y-m-d H:i:s') . "\t" . $o . "\t" . $clean($ua) . "\t" . $src . "\n", FILE_APPEND | LOCK_EX);
   }
   http_response_code(204);
@@ -81,7 +84,7 @@ small{display:block;color:#8a93a3;margin-top:14px;line-height:1.8}
   var link = <?php echo json_encode($tme); ?>, sent = {};
   function report(o) {
     if (sent[o]) return; sent[o] = 1;
-    var d = new URLSearchParams({ o: o, l: <?php echo $fromLead ? '"1"' : '"0"'; ?>, m: <?php echo ($_GET['m'] ?? '') === '1' ? '"1"' : '"0"'; ?> });
+    var d = new URLSearchParams({ o: o, l: <?php echo $fromLead ? '"1"' : '"0"'; ?>, m: <?php echo ($_GET['m'] ?? '') === '1' ? '"1"' : '"0"'; ?>, c: <?php echo $loc ? '"loc"' : '""'; ?> });
     if (!(navigator.sendBeacon && navigator.sendBeacon("/go.php", d))) {
       try { fetch("/go.php", { method: "POST", body: d, keepalive: true }); } catch (e) {}
     }
