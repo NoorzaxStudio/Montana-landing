@@ -57,7 +57,7 @@ return [
     'later' => [
       'delay' => 120,
       // Member messages sent as one album, then the text with the Myfxbook button.
-      'album' => ['testimonial-1.jpg', 'testimonial-2.jpg', 'testimonial-3.jpg', 'testimonial-4.jpg', 'testimonial-5.jpg', 'testimonial-6.jpg'],
+      'album' => ['member-msg-1.jpg', 'member-msg-2.jpg', 'member-msg-3.jpg', 'member-msg-4.jpg', 'member-msg-5.jpg', 'member-msg-6.jpg', 'member-msg-7.jpg'],
       'text' => "🔍 ما مثل استادهای اینستاگرامی نیستیم.\n\nعملکرد ما کاملاً شفاف است: نتایج همه‌ی ربات‌های ما به‌صورت عمومی در Myfxbook ثبت می‌شود و هر کسی می‌تواند تک‌تک معاملات را ببیند.\n\n👇 عملکرد واقعی را خودتان بررسی کنید",
       'button' => ['text' => '📊 مشاهده عملکرد در Myfxbook', 'url_key' => 'results_url'],
     ],
@@ -75,7 +75,7 @@ return [
     'sections' => [
       'results' => [
         // Messages from members (cropped chats with no names), sent as one album before the text.
-        'album' => ['testimonial-1.jpg', 'testimonial-2.jpg', 'testimonial-3.jpg', 'testimonial-4.jpg', 'testimonial-5.jpg', 'testimonial-6.jpg'],
+        'album' => ['member-msg-1.jpg', 'member-msg-2.jpg', 'member-msg-3.jpg', 'member-msg-4.jpg', 'member-msg-5.jpg', 'member-msg-6.jpg', 'member-msg-7.jpg'],
         'text' => "📈 نتایج\n\n💬 در تصاویر بالا بخشی از پیام‌های اعضا را می‌بینید.\n\nهدف ما سود پایدار است: معامله‌ی منظم و قانون‌مند، نه بردهای شانسی و یک‌باره.\n\n✅ نتایج ربات به‌صورت عمومی در Myfxbook منتشر می‌شود؛ سایتی مستقل که حساب‌های معاملاتی را تأیید می‌کند. پس خودتان می‌توانید تک‌تک معاملات را بررسی کنید.\n\n⚠️ معامله در بازارهای مالی ریسک دارد و نتایج گذشته تضمینی برای آینده نیست.",
         'button' => ['text' => '📊 مشاهده نتایج در Myfxbook', 'url_key' => 'results_url'],
       ],
