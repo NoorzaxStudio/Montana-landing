@@ -92,7 +92,7 @@ page_start('آمار ربات تلگرام'); ?>
 <header class="top">
   <div><div class="brand">MONTANA</div><h1>آمار ربات تلگرام</h1></div>
   <div class="tabs"><?php foreach (['main' => 'صفحه اصلی', 'mentor' => 'منتورشیپ (/lead)', 'lead' => 'سیگنال (/CT)', 'bot' => 'ربات تلگرام'] as $k => $lbl) echo '<a class="' . ($k === 'bot' ? 'on' : '') . '" href="?pg=' . h($k) . '&r=' . h($range) . '">' . h($lbl) . '</a>'; ?></div>
-  <div class="tabs"><?php foreach (['en' => 'انگلیسی (Lord of Chart)', 'fa' => 'فارسی (مونتانا)'] as $k => $lbl) echo '<a class="' . ($k === $LANG ? 'on' : '') . '" href="?pg=bot&l=' . $k . '&r=' . h($range) . '">' . h($lbl) . '</a>'; ?></div>
+  <div class="tabs"><?php foreach (['en' => 'انگلیسی (Lord of Chart)', 'fa' => 'فارسی (Lord of Chart)'] as $k => $lbl) echo '<a class="' . ($k === $LANG ? 'on' : '') . '" href="?pg=bot&l=' . $k . '&r=' . h($range) . '">' . h($lbl) . '</a>'; ?></div>
   <div class="tabs"><?php foreach ($ranges as $k => $lbl) echo '<a class="' . ($k === $range ? 'on' : '') . '" href="?pg=bot&l=' . $LANG . '&r=' . h($k) . '">' . h($lbl) . '</a>'; ?>
     <a href="?logout=1">خروج</a></div>
 </header>

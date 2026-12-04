@@ -1,15 +1,13 @@
 <?php
 // Montana Telegram bot (@Montanatraderbot): Telegram sends every message here (webhook).
-// Persian users get the free online mentorship: welcome, syllabus, teacher intro,
-// free sign-up and the analysis channel. English users get the AI trading bot: why
-// manual trading doesn't work, why the AI bot works, results, how to start, support.
+// Persian and English users get the same Lord of Chart AI trading bot, each in their
+// language: intro, then results, how to start (sign-up) and support.
 // Each menu section is its text plus an optional video message (added by the admin).
-// Sign-up asks for name, mobile, city and birth year, one at a time, and saves the
-// lead with the site's mentorship sign-ups (~/montana-stats/leads.csv, the admin panel
-// and the Google Sheet).
+// Sign-up asks for name, email and phone, one at a time, and saves the lead with the
+// site's sign-ups (~/montana-stats/leads.csv, the admin panel and the Google Sheet).
 // Setup (token, webhook, bot description): open /bot/setup.php once.
 // Each user gets Persian or English (see user_lang) and can switch with the button under
-// the menu or /language. Texts of both are in lib-content.php.
+// the menu or /language (when that language has one). Texts of both are in lib-content.php.
 declare(strict_types=1);
 require __DIR__ . '/lib-bot.php';
 
@@ -91,10 +89,11 @@ function switch_lang(string $T, int $chat, int $from, string $lang): void {
   show_start($T, $chat, bot_content($lang));
 }
 
-// Video messages are spoken in one language: Persian ones are saved under the plain
-// key ('welcome'), English ones under 'en:welcome'.
+// Video messages are spoken in one language, so they're saved per language: 'fa:welcome',
+// 'en:welcome'. (Videos of the old Persian mentorship were under the plain key and are no
+// longer sent.)
 function vkey(array $C, string $key): string {
-  return $C['lang'] === 'fa' ? $key : $C['lang'] . ':' . $key;
+  return $C['lang'] . ':' . $key;
 }
 
 // ---------- sending ----------
@@ -612,7 +611,7 @@ if ($from === $adminId && $adminId) {
     $lines[] = '▶️ استارت: ' . ($d['stats']['start'] ?? 0);
     foreach (BOT_LANGS as $lang) {
       $L = bot_content($lang);
-      $lines[] = $lang === 'en' ? "\n🇬🇧 ربات AI (انگلیسی):" : "\n🇮🇷 منتورشیپ (فارسی):";
+      $lines[] = $lang === 'en' ? "\n🇬🇧 ربات AI (انگلیسی):" : "\n🇮🇷 ربات AI (فارسی):";
       foreach (array_keys($L['sections']) as $key) $lines[] = $L['menu'][$key] . ': ' . ($d['stats'][$key] ?? 0);
     }
     $lines[] = '📝 شروع ثبت‌نام (هر دو): ' . ($d['stats']['signup'] ?? 0);
