@@ -25,7 +25,8 @@ if ($h) {
   if (count($d[$ip]) > 10) $fail('تعداد درخواست‌ها زیاد بود. کمی بعد دوباره امتحان کن.');
 }
 
-$topics = ['ساخت ربات اختصاصی', 'کپی ترید با ربات', 'سیگنال', 'آموزش ترید الگوریتمیک'];
+$en = ($_POST['lang'] ?? '') === 'en';
+$topics = ['ساخت ربات اختصاصی', 'کپی ترید با ربات', 'سیگنال', 'آموزش ترید الگوریتمیک', 'Custom bot development', 'Copy trading with bots', 'Signals', 'Algorithmic trading education'];
 $name = trim(preg_replace('/\s+/u', ' ', (string) ($_POST['name'] ?? '')));
 $phone = preg_replace('/[\s\-()]/', '', $fa2en($_POST['phone'] ?? ''));
 $phone = preg_replace('/^(\+98|0098|98)(?=9\d{9}$)/', '0', $phone);
@@ -33,8 +34,9 @@ if (preg_match('/^9\d{9}$/', $phone)) $phone = '0' . $phone;
 $topic = in_array($_POST['topic'] ?? '', $topics, true) ? $_POST['topic'] : $topics[0];
 $note = mb_substr(trim(preg_replace('/\s+/u', ' ', (string) ($_POST['note'] ?? ''))), 0, 500);
 
-if (mb_strlen($name) < 2 || mb_strlen($name) > 60) $fail('اسمت رو بنویس.');
-if (!preg_match('/^09\d{9}$/', $phone)) $fail('شماره موبایل باید ۱۱ رقم باشه و با ۰۹ شروع بشه.');
+if (mb_strlen($name) < 2 || mb_strlen($name) > 60) $fail($en ? 'Please enter your name.' : 'اسمت رو بنویس.');
+if ($en) { if (!preg_match('/^(09\d{9}|\+?[1-9]\d{7,14})$/', $phone)) $fail('Please enter a valid phone number with country code.'); }
+else if (!preg_match('/^09\d{9}$/', $phone)) $fail('شماره موبایل باید ۱۱ رقم باشه و با ۰۹ شروع بشه.');
 
 $cell = fn($v) => preg_match('/^[=+\-@]/', $v) ? "'" . $v : $v;
 $f = $statsDir . '/consult.csv';

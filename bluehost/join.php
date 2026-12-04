@@ -42,6 +42,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "POST") {
   [$a, $b, $tok] = $capNew();
   $out(['a' => $faNum($a), 'b' => $faNum($b), 'cap' => $tok]);
 }
+$en = ($_POST['lang'] ?? '') === 'en';
 $val = ['name' => '', 'phone' => '', 'email' => '', 'year' => ''];
 $err = [];
 $val['name'] = trim(preg_replace('/\s+/u', ' ', (string) ($_POST['name'] ?? '')));
@@ -52,11 +53,14 @@ $phone = preg_replace('/[\s\-()]/', '', $val['phone']);
 $phone = preg_replace('/^(\+98|0098|98)(?=9\d{9}$)/', '0', $phone);
 if (preg_match('/^9\d{9}$/', $phone)) $phone = '0' . $phone;
 if (mb_strlen($val['name']) < 2 || mb_strlen($val['name']) > 60) $err['name'] = 'نام و نام خانوادگی را وارد کنید.';
-if (!preg_match('/^09\d{9}$/', $phone)) $err['phone'] = 'شماره موبایل را درست وارد کنید، مثل ۰۹۱۲۳۴۵۶۷۸۹';
+if ($en) { if (!preg_match('/^(09\d{9}|\+?[1-9]\d{7,14})$/', $phone)) $err['phone'] = 'Please enter a valid phone number with country code.'; }
+else if (!preg_match('/^09\d{9}$/', $phone)) $err['phone'] = 'شماره موبایل را درست وارد کنید، مثل ۰۹۱۲۳۴۵۶۷۸۹';
 if ($val['email'] !== '' && !filter_var($val['email'], FILTER_VALIDATE_EMAIL)) $err['email'] = 'ایمیل درست نیست.';
 if ($tooMany()) $err['form'] = 'تعداد تلاش‌ها زیاد بود. لطفا کمی بعد دوباره امتحان کنید.';
 if (!$capOk($_POST['cap'] ?? '', $_POST['cap_ans'] ?? '')) $err['cap'] = 'جواب سوال امنیتی درست نیست. دوباره امتحان کنید.';
-if (!preg_match('/^1[34]\d\d$/', $val['year']) || (int) $val['year'] < 1320 || (int) $val['year'] > 1395) $err['year'] = 'سال تولد را انتخاب کنید.';
+if ($en) { if (!preg_match('/^(19|20)\d\d$/', $val['year']) || (int) $val['year'] < 1940 || (int) $val['year'] > 2012) $err['year'] = 'Please select your year of birth.'; }
+else if (!preg_match('/^1[34]\d\d$/', $val['year']) || (int) $val['year'] < 1320 || (int) $val['year'] > 1395) $err['year'] = 'سال تولد را انتخاب کنید.';
+if ($en) { $tr = ['name' => 'Please enter your full name.', 'email' => 'That email address is not valid.', 'form' => 'Too many attempts. Please try again a little later.', 'cap' => "That answer isn't right. Please try again."]; foreach ($tr as $k => $m) if (isset($err[$k])) $err[$k] = $m; }
 // Same mobile or email already signed up: don't save it twice.
 $dup = '';
 if (!$err && is_file($statsDir . "/leads.csv") && ($fh = fopen($statsDir . "/leads.csv", "r"))) {
@@ -67,7 +71,7 @@ if (!$err && is_file($statsDir . "/leads.csv") && ($fh = fopen($statsDir . "/lea
   }
   fclose($fh);
 }
-if ($dup === 'phone') $err['phone'] = 'قبلا با این شماره ثبت‌نام کرده‌اید.';
+if ($dup === 'phone') $err['phone'] = $en ? 'This number is already registered.' : 'قبلا با این شماره ثبت‌نام کرده‌اید.';
 if ($dup === 'email') $err['email'] = 'قبلا با این ایمیل ثبت‌نام کرده‌اید.';
 if ($err) {
   [$a, $b, $tok] = $capNew();
@@ -90,6 +94,6 @@ if (empty($_POST['website'])) {
   require_once __DIR__ . "/lib-sheet.php";
   $src = trim($utm('utm_source', 40) . ' / ' . $utm('utm_content', 80), ' /');
   montana_sheet_send($statsDir, ['name' => $val['name'], 'phone' => $phone, 'email' => $val['email'],
-    'birth_year' => $val['year'], 'source' => mb_substr($src !== '' ? $src : 'montanafx.com (signal popup)', 0, 200)]);
+    'birth_year' => $val['year'], 'source' => mb_substr($src !== '' ? $src : ($en ? 'montanafx.com/en (signal popup)' : 'montanafx.com (signal popup)'), 0, 200)]);
 }
 $out(['ok' => true, 'go' => '/go?l=1']);
