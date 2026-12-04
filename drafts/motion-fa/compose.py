@@ -26,13 +26,13 @@ for k,(x,y,s,e,idx) in enumerate(ovs):
 t=0; parts=[]
 for i,(a,b,h,v) in enumerate(S):
     f=f'vo/{i:02d}.wav'; d=dur(f)
-    st=max(a, t+0.12)
-    tempo=1.0
-    if i==len(S)-1 and st+d>59.6: tempo=min(1.25,(d)/(59.6-st))
+    nxt = S[i+1][0] if i+1<len(S) else 59.6
+    st=0.05 if i==0 else max(a-0.1, t+0.08)
+    tempo=max(1.0, min(1.45, d/max(nxt-0.1-st,0.3)))
     t=st+d/tempo
     inputs.extend(['-i',f])
     fc.append(f'[{n}:a]atempo={tempo:.3f},volume=1.9,adelay={int(st*1000)}:all=1,apad[a{n}]'); parts.append(f'[a{n}]')
     print(i, f'{st:.2f}-{t:.2f}', 'tempo',round(tempo,3), file=sys.stderr); n+=1
-fc.append(f'[0:a]volume={sys.argv[1]}[bg];[bg]{"".join(parts)}amix=inputs={len(parts)+1}:normalize=0:duration=first,alimiter=limit=0.95[aout]')
+fc.append(f'anullsrc=r=44100:cl=mono,atrim=0:59.67[bg];[bg]{"".join(parts)}amix=inputs={len(parts)+1}:normalize=0:duration=first,alimiter=limit=0.95[aout]')
 cmd=['ffmpeg','-v','error','-y',*inputs,'-filter_complex',';'.join(fc),'-map',f'[{last}]','-map','[aout]','-c:v','libx264','-preset','medium','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-b:a','128k','-ar','44100','-movflags','+faststart','-t','59.67',sys.argv[2]]
 subprocess.run(cmd,check=True)

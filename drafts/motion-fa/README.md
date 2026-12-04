@@ -6,5 +6,5 @@ How `bluehost/bot/img/lord-of-chart-intro-fa.mp4` was made from the English moti
 - `tts.py +20%`: voiceover with edge-tts (Microsoft fa-IR-FaridNeural) into `vo/`; then trim silence
   (`silenceremove` both ends) into `vo/NN.wav`.
 - `render.js jobs.json`: caption, badge and end-card PNGs with Playwright and Vazirmatn 800.
-- `compose.py 0.3 out.mp4`: covers the English captions, overlays the Persian ones and mixes the
-  voiceover over the original audio at 30% volume. Paths in these scripts point at /tmp.
+- `compose.py 0.3 out.mp4`: covers the English captions, overlays the Persian ones and lays each
+  voiceover line on its caption (sped up to fit where needed). The original English audio is dropped. Paths in these scripts point at /tmp.
