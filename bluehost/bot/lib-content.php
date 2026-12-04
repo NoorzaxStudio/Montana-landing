@@ -46,6 +46,13 @@ return [
       'menu_text' => "🔥 آماده‌اید Lord of Chart 🤖 به‌جای شما معامله کند؟\n\nاز دکمه‌های زیر انتخاب کنید 👇",
     ],
 
+    // One-off sends of the welcome (motion video and caption, then the menu 20 seconds
+    // later) to everyone who ever started the bot, at or after 'at' (see campaign_tick).
+    'campaigns' => [
+      'welcome-fa-1' => ['at' => '2026-12-04 16:00:00 UTC'],
+      'welcome-fa-2' => ['at' => '2026-12-05 16:00:00 UTC'],  // 8 PM Dubai time
+    ],
+
     // Sent once to each user, 'delay' seconds after their first /start.
     'later' => [
       'delay' => 120,
