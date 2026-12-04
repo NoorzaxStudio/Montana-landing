@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 .top{position:sticky;top:0;z-index:50;background:rgba(7,11,18,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800}
-.brand .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#04110c;font-family:ui-monospace,monospace;font-size:15px;font-weight:800}
+.brand .logo{width:40px;height:40px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 .brand b{display:block;font-size:1rem;letter-spacing:.06em;font-family:ui-sans-serif,system-ui,sans-serif}
 .brand small{display:block;font-size:.72rem;color:var(--muted);font-weight:500;line-height:1.2}
 .nav{display:flex;gap:22px;font-size:.92rem;color:var(--muted)}
@@ -220,15 +220,112 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
 .reveal.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.pill i,.term .cur{animation:none}html{scroll-behavior:auto}}
 @media (max-width:520px){.hero .sub span{display:block;margin:2px 0 0;text-align:right}.term pre{font-size:.7rem;white-space:pre;overflow-x:auto;min-height:0}}
+
+/* hero v2 */
+.dyk{display:inline-block;margin:0 0 10px;font-size:.95rem;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 14px}
+.hero h1.stat{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.5;margin:6px 0 14px;color:var(--text);background:none;-webkit-background-clip:initial;background-clip:initial}
+.hero h1.stat .big{display:block;font-size:clamp(3.4rem,9vw,6rem);line-height:1.1;background:linear-gradient(120deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.jab{font-size:clamp(1.25rem,2.6vw,1.7rem);font-weight:800;margin:0 0 16px;color:var(--gold)}
+.jab s{text-decoration-color:var(--loss);text-decoration-thickness:3px;color:var(--text)}
+.vs{background:var(--card);border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.45)}
+.vs-head,.vs-row{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;padding:13px 18px;align-items:center}
+.vs-head{background:rgba(255,255,255,.03);font-weight:800;border-bottom:1px solid var(--line)}
+.vs-head .bot{color:var(--acc)}
+.vs-row{border-bottom:1px solid var(--line);font-size:.92rem}
+.vs-row:last-child{border:0}
+.vs-row span:first-child{color:var(--muted)}
+.vs-row span:nth-child(2){color:#fca5a5}
+.vs-row .bot{color:var(--acc);font-weight:700}
+@media (max-width:520px){.vs-head,.vs-row{padding:11px 12px;font-size:.82rem;gap:8px}}
+.harms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:900px){.harms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.harms{grid-template-columns:1fr}}
+.harms .card{border-color:rgba(248,113,113,.18)}
+.h-ico{display:block;font-size:1.6rem;margin-bottom:8px}
+.news{background:linear-gradient(180deg,rgba(46,230,166,.06),transparent 60%)}
+
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease,transform 3.6s ease-out;transform:scale(1)}
+.hero-bg img.on{transform:scale(1.1)}
+.hero-bg img.on{opacity:.62}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(7,11,18,.9) 0%,rgba(7,11,18,.62) 45%,rgba(7,11,18,.3) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+@keyframes kb{to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.hero-bg img{animation:none;transition:none}}
+.hero .wrap{grid-template-columns:1fr}.hero .wrap>div{max-width:720px}.hero{padding:110px 0 96px}
+#manual .vs{max-width:860px;margin:0 0 36px}
+.tape{border-block:1px solid var(--line);background:rgba(15,23,37,.9);overflow:hidden;direction:ltr;min-height:46px;padding:0 4px}
+.tape .tradingview-widget-copyright{display:none}
+.irr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line);background:rgba(15,23,37,.55)}
+.irr div{padding:14px 16px;text-align:center;border-inline-start:1px solid var(--line)}
+.irr div:first-child{border-inline-start:0}
+.irr b{display:block;font-size:.8rem;color:var(--muted);font-weight:500}
+.irr span{font-variant-numeric:tabular-nums;font-weight:800;font-size:1.1rem;color:var(--acc);transition:color .4s}
+.irr span.na{color:var(--dim)}
+.irr small{color:var(--muted);font-size:.75rem;margin-inline-start:4px}
+.tape-note{text-align:center;font-size:.74rem;color:var(--dim);margin:0;padding:8px 16px 0}
+@media (max-width:700px){.irr{grid-template-columns:repeat(2,minmax(0,1fr))}.irr div:nth-child(3){border-inline-start:0}.irr div:nth-child(n+3){border-top:1px solid var(--line)}}
+/* harms carousel ring */
+.ringbox{position:relative;height:310px;overflow-x:clip;perspective:1300px;margin:10px 0 0;direction:ltr}
+.harms.ring{position:absolute;left:50%;top:20px;width:440px;height:230px;margin-left:-220px;display:block;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.65,0,.35,1)}
+.harms.ring .card{position:absolute;inset:0;direction:rtl;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:opacity .6s,border-color .6s,box-shadow .6s;opacity:.35;background:#0f1725}
+.harms.ring .card.front{opacity:1;border-color:rgba(248,113,113,.55);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(248,113,113,.2)}
+.harms.ring .reveal{transform:none}
+.ringnav{display:flex;justify-content:center;gap:10px;margin-top:4px}
+.ringnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--card);color:var(--text);font:inherit;font-size:1.2rem;cursor:pointer}
+.ringnav button:hover{border-color:var(--acc);color:var(--acc)}
+.dots{display:flex;justify-content:center;gap:7px;margin-top:14px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line2);transition:background .3s,width .3s}
+.dots i.on{background:var(--loss);width:22px;border-radius:5px}
+@media (max-width:560px){.ringbox{height:310px;perspective:900px}.harms.ring{width:300px;height:250px;margin-left:-150px}}
+@media (prefers-reduced-motion:reduce){.harms.ring{transition:none}}
+.about-img{position:relative}.about-img img{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}.about-img img.on{opacity:1}
+.consult-cta{margin-top:22px}
+.cm{position:fixed;inset:0;z-index:100;background:rgba(3,6,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+.cm[hidden]{display:none}
+.cm-box{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:28px 26px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.cm-x{position:absolute;top:10px;inset-inline-end:12px;width:44px;height:44px;border:0;background:none;color:var(--muted);font-size:1.6rem;cursor:pointer}
+.cm h3{font-size:1.3rem;margin:0 0 4px}
+.cm-sub{color:var(--muted);margin:0 0 18px;font-size:.95rem}
+.cm label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:12px}
+.cm input,.cm select,.cm textarea{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;color:var(--text);background:var(--bg2);border:1px solid var(--line2);border-radius:12px;padding:11px 14px}
+.cm input:focus,.cm select:focus,.cm textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(46,230,166,.15)}
+.cm .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.cm-err{color:var(--loss);font-size:.88rem;min-height:1.2em;margin:0 0 8px}
+.cm-go{width:100%}
+.cm-fine{display:block;text-align:center;color:var(--dim);font-size:.78rem;margin-top:10px}
+.cm-done{text-align:center}
+.techs{padding:34px 0 38px;border-top:1px solid var(--line);background:rgba(15,23,37,.45)}
+.techs-t{text-align:center;color:var(--muted);font-size:.9rem;margin:0 0 18px}
+.techs-m{overflow:hidden;direction:ltr;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.techs-tr{display:flex;width:max-content;animation:mq 38s linear infinite}
+.techs-tr .dup{display:flex}
+.techs-m:hover .techs-tr{animation-play-state:paused}
+.tk{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:170px;margin:0 8px;padding:12px 20px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.tk b{font-family:ui-sans-serif,system-ui,sans-serif;font-size:1.05rem;letter-spacing:.01em;color:var(--text);white-space:nowrap}
+.tk small{color:var(--dim);font-size:.76rem;white-space:nowrap}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.techs-tr{animation:none}}
+.tk{flex-direction:row;gap:12px;min-width:0}.tk>svg{width:34px;height:34px;flex:none}.tk>span{display:flex;flex-direction:column;align-items:flex-start}
+.cm .fe{display:block;font-style:normal;color:var(--loss);font-size:.8rem;min-height:0;margin-top:4px}.cm .fe:empty{display:none}
+.ts-wrap{position:relative}
+.ts-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 18px;scrollbar-width:none}
+.ts-track::-webkit-scrollbar{display:none}
+.ts{flex:none;width:300px;height:240px;margin:0;scroll-snap-align:center;border-radius:22px;border:1px solid var(--line2);background:#05080e;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);padding:8px}
+.ts img{width:100%;height:100%;object-fit:contain;border-radius:16px}
+.ts-nav{position:absolute;top:50%;transform:translateY(-60%);z-index:2;width:46px;height:46px;border-radius:50%;border:1px solid var(--line2);background:rgba(15,23,37,.92);color:var(--text);font:inherit;font-size:1.2rem;cursor:pointer}
+.ts-nav:hover{border-color:var(--acc);color:var(--acc)}
+.ts-prev{right:-8px}.ts-next{left:-8px}
+@media (max-width:600px){.ts{width:78vw;height:230px}.ts-nav{display:none}}
+.tk>.tki{width:34px;height:34px;border-radius:8px;flex:none}.tk>.tkw{height:22px;width:auto;flex:none}
 </style>
 </head>
 <body>
 <?php $tg = '<svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5Z"/></svg>'; ?>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="مونتانا، ربات تریدینگ"><span class="logo">M</span><span><b>MONTANA</b><small>ربات تریدینگ</small></span></a>
+    <a class="brand" href="#top" aria-label="مونتانا، ربات تریدینگ"><img class="logo" src="/images/montana-logo.png" alt="" width="40" height="40"><span><b>MONTANA</b><small>ربات تریدینگ</small></span></a>
     <nav class="nav" aria-label="بخش‌های صفحه">
-      <a href="#services">خدمات</a><a href="#signal">سیگنال</a><a href="#copytrade">کپی ترید</a><a href="#custom-bot">ساخت ربات</a><a href="#education">آموزش</a><a href="#faq">سؤال‌ها</a>
+      <a href="#manual">چرا ربات؟</a><a href="#about">درباره‌ی ما</a><a href="#services">خدمات</a><a href="#signal">سیگنال</a><a href="#copytrade">کپی ترید</a><a href="#custom-bot">ساخت ربات</a><a href="#education">آموزش</a>
     </nav>
     <a class="btn btn-tg btn-sm" href="/go" data-b="1" rel="nofollow"><?php echo $tg; ?>ورود به کانال</a>
   </div>
@@ -237,42 +334,101 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
 <main id="top">
   <!-- hero -->
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"><img class="on" src="/images/new-york-stock-exchange-trading-floor.jpg" alt=""><img src="/images/server-room-data-center.jpg" alt=""><img src="/images/quant-trading-floor.jpg" alt=""></div>
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="wrap">
       <div>
-        <span class="pill"><i aria-hidden="true"></i>کامیونیتی ترید الگوریتمیک مونتانا</span>
-        <h1>ربات تریدینگ</h1>
-        <p class="sub">الگوریتمیک و کوانتیتیتیو <span class="ltr">Algorithmic &amp; Quantitative</span></p>
-        <ul class="kw" aria-label="سه کلیدواژه‌ی ما"><li>اتوماسیون</li><li>کوانتیتیتیو</li><li>الگوریتمیک</li></ul>
-        <p class="lead">اولین کامیونیتی ربات تریدینگ ایران. جایی که معامله با داده، کد و قانون انجام میشه، نه با حدس و هیجان. از سیگنال سریع و کپی ترید خودکار تا ساخت ربات اختصاصی و آموزش، همه‌ش اینجاست.</p>
+        <p class="dyk">آیا می‌دانستید؟</p>
+        <h1 class="stat"><span class="big">بیش از ۷۰٪</span> معاملات بازارهای مالی رو ربات‌ها انجام میدن!</h1>
+        <p class="jab">پس شما چطور می‌خواید با <s>ترید دستی</s> ثروت بسازید؟</p>
+        <p class="lead">شما با دو تا چشم، یه موس و یه فنجون قهوه وارد بازاری میشید که طرف مقابلتون الگوریتم‌هایی‌ان که نه می‌خوابن، نه می‌ترسن و در هر ثانیه هزاران داده رو تحلیل می‌کنن. این رقابت منصفانه نیست!</p>
         <div class="ctas">
-          <a class="btn btn-tg" href="/go" data-b="2" rel="nofollow"><?php echo $tg; ?>عضویت رایگان در کانال تلگرام</a>
-          <a class="btn btn-ghost" href="#services">خدمات ما رو ببین</a>
+          <a class="btn btn-tg" href="/go" data-b="2" rel="nofollow"><?php echo $tg; ?>بیا طرف ربات‌ها</a>
+          <a class="btn btn-ghost" href="#manual">چرا ترید دستی می‌بازه؟</a>
         </div>
-        <p class="note">عضویت در کانال رایگانه و برای شروع هیچ پرداختی لازم نیست.</p>
-      </div>
-      <div>
-        <div class="term" role="img" aria-label="نمای نمونه از گزارش کار یک ربات معامله‌گر">
-          <div class="term-h"><i></i><i></i><i></i><span class="mono">montana-bot · live</span></div>
-<pre class="mono" id="termOut"><span class="m">$</span> montana-bot --strategy trend-v4 --symbol XAUUSD
-<span class="b">[data]</span>   loading ticks ............ <span class="g">ok</span>
-<span class="b">[quant]</span>  volatility regime ........ <span class="y">normal</span>
-<span class="b">[risk]</span>   max risk / trade ......... <span class="y">1.0%</span>
-<span class="b">[filter]</span> high-impact news ......... <span class="g">clear</span>
-<span class="b">[signal]</span> <span class="g">BUY</span> XAUUSD  sl/tp set
-<span class="b">[copy]</span>   synced to follower accounts <span class="g">✓</span>
-<span class="m">waiting for next setup</span> <span class="cur"></span></pre>
-        </div>
-        <p class="term-cap">نمای نمادین از روند کار ربات؛ داده‌ی واقعی معامله نیست.</p>
       </div>
     </div>
+  </section>
+
+  <!-- live prices -->
+  <div class="tape tv" id="tv" aria-label="قیمت لحظه‌ای دارایی‌های جهانی"></div>
+  <div class="irr" id="irr" aria-label="قیمت‌ها به تومان">
+    <div><b>دلار</b><span data-k="0">—</span><small>تومان</small></div>
+    <div><b>یورو</b><span data-k="1">—</span><small>تومان</small></div>
+    <div><b>یک گرم طلای آب‌شده</b><span data-k="2">—</span><small>تومان</small></div>
+    <div><b>بیت‌کوین</b><span data-k="3">—</span><small>تومان</small></div>
+  </div>
+  <p class="tape-note">قیمت‌های تومانی: بازار آزاد تهران (tgju)، هر یک دقیقه به‌روز میشه. بیت‌کوین با نرخ دلار آزاد حساب شده.</p>
+
+  <!-- manual trading harms -->
+  <section class="s" id="manual">
+    <div class="wrap">
+      <span class="kicker">محدودیت‌های انسانی</span>
+      <h2>ترید دستی در سال ۲۰۲۷؛ یه نبرد از قبل باخته</h2>
+      <p class="lead lede">مشکل از هوش شما نیست. مشکل اینه که مغز انسان برای شکار و فرار ساخته شده، نه برای رقابت با کامپیوترهای میلیارد دلاری بانک‌ها و هج‌فاندها.</p>
+      <div class="vs" role="table" aria-label="مقایسه‌ی معامله‌گر دستی و ربات">
+        <div class="vs-head" role="row"><span role="columnheader"></span><span role="columnheader">شما</span><span role="columnheader" class="bot">ربات</span></div>
+        <div class="vs-row" role="row"><span role="cell">واکنش و تصمیم‌گیری</span><span role="cell">حداقل ۲ دقیقه!</span><span role="cell" class="bot">کمتر از ۱ میلی‌ثانیه</span></div>
+        <div class="vs-row" role="row"><span role="cell">سرعت محاسبه</span><span role="cell">چند ثانیه برای هر ضرب و تقسیم</span><span role="cell" class="bot">میلیاردها عملیات در ثانیه</span></div>
+      <div class="vs-row" role="row"><span role="cell">استراتژی‌های همزمان</span><span role="cell">فقط یکی، اونم اگه پاش بمونی</span><span role="cell" class="bot">ده‌ها استراتژی با هم</span></div>
+      <div class="vs-row" role="row"><span role="cell">ساعت کاری</span><span role="cell">تا وقتی خوابت نبره</span><span role="cell" class="bot">۲۴ ساعت، ۵ روز هفته</span></div>
+        <div class="vs-row" role="row"><span role="cell">چارت‌های زیر نظر</span><span role="cell">دو، سه تا</span><span role="cell" class="bot">صدها نماد همزمان</span></div>
+        <div class="vs-row" role="row"><span role="cell">ترس و طمع</span><span role="cell">همیشه همراهته</span><span role="cell" class="bot">صفر</span></div>
+        <div class="vs-row" role="row"><span role="cell">پایبندی به استراتژی</span><span role="cell">تا اولین ضرر</span><span role="cell" class="bot">صددرصد</span></div>
+        <div class="vs-row" role="row"><span role="cell">بک‌تست روی سال‌ها داده</span><span role="cell">«حسم میگه جواب میده»</span><span role="cell" class="bot">قبل از هر معامله</span></div>
+      </div>
+      <div class="ringbox" aria-roledescription="carousel" aria-label="مضرات ترید دستی">
+        <div class="harms ring">
+        <div class="card reveal"><b class="h-ico" aria-hidden="true">🕒</b><h3>شما می‌خوابید، بازار نه</h3><p>بهترین ستاپ ساعت ۳ صبح شکل می‌گیره. شما خوابید، ربات‌ها نه.</p></div>
+        <div class="card reveal"><b class="h-ico" aria-hidden="true">😰</b><h3>ترس و طمع</h3><p>حد ضرر رو جابه‌جا می‌کنید، سود رو زود می‌بندید و ضرر رو نگه می‌دارید «تا برگرده».</p></div>
+        <div class="card reveal"><b class="h-ico" aria-hidden="true">🔥</b><h3>معامله‌ی انتقامی</h3><p>بعد از یه ضرر، با حجم بیشتر برمی‌گردید که جبران کنید. اینجاست که حساب‌ها صفر میشن.</p></div>
+        <div class="card reveal"><b class="h-ico" aria-hidden="true">🐢</b><h3>همیشه دیر می‌رسید</h3><p>تا گوشی رو بردارید و اپ رو باز کنید، قیمت رفته و الگوریتم‌ها سودش رو برداشتن.</p></div>
+        <div class="card reveal"><b class="h-ico" aria-hidden="true">👀</b><h3>دو تا چشم، صدها چارت</h3><p>همزمان طلا، نفت، ارزها و شاخص‌ها رو نمی‌شه زیر نظر داشت. فرصت‌ها از دستتون میرن.</p></div>
+        <div class="card reveal"><b class="h-ico" aria-hidden="true">🎲</b><h3>«حسم میگه»</h3><p>بدون بک‌تست و آمار، هر معامله یه شرط‌بندیه. اسمش رو ترید گذاشتیم، ولی قماره.</p></div>
+        </div>
+      </div>
+      <div class="dots" aria-hidden="true"></div>
+      <div class="ringnav"><button type="button" id="rPrev" aria-label="کارت قبلی">→</button><button type="button" id="rNext" aria-label="کارت بعدی">←</button></div>
+    </div>
+  </section>
+
+  <!-- good news / founder -->
+  <section class="s news" id="about" data-only="fa">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">خبر خوب</span>
+        <h2>برای اولین بار در ایران، یکی از کوانت تریدرهای سابق یه کامیونیتی ربات تریدینگ راه انداخته</h2>
+        <p class="lead lede" style="margin-bottom:0">همون ابزارهایی که بانک‌ها و هج‌فاندها باهاش بازار رو می‌گردونن، حالا در دسترس شماست. مونتانا جاییه که ربات‌ها برای شما معامله می‌کنن، سیگنال میدن، و یاد می‌گیرید ربات خودتون رو بسازید.</p>
+        <a class="btn btn-tg" style="margin-top:26px" href="/go" data-b="8" rel="nofollow"><?php echo $tg; ?>به کامیونیتی بپیوند</a>
+      </div>
+      <div class="about-img reveal"><img class="on" loading="lazy" decoding="async" src="/images/mojtaba-hosseini-montana-dubai-office.jpg" alt="تیم مونتانا در حال بررسی منطق ربات روی مانیتور"><img loading="lazy" decoding="async" src="/images/mojtaba-hosseini-montana-trading-desk.jpg" alt="کار روی ربات‌های معاملاتی پشت میز ترید مونتانا"><img loading="lazy" decoding="async" src="/images/mojtaba-hosseini-montana-podcast.jpg" alt="مونتانا در استودیوی پادکست"></div>
+    </div>
+  </section>
+  <!-- testimonials -->
+  <section class="s tst" id="testimonials">
+    <div class="wrap">
+      <span class="kicker">رضایت اعضا</span>
+      <h2>صدها نفر در ایران با سیستم‌های ما به آرامش روان و درآمد پایدار از ترید رسیده‌اند</h2>
+      <div class="ts-wrap">
+        <button type="button" class="ts-nav ts-prev" aria-label="قبلی">→</button>
+        <div class="ts-track" id="tsTrack" tabindex="0" aria-label="اسلاید پیام‌های رضایت"><figure class="ts"><img loading="lazy" decoding="async" src="/images/testimonials/tc1.jpg" alt="پیام رضایت یکی از اعضای مونتانا"></figure><figure class="ts"><img loading="lazy" decoding="async" src="/images/testimonials/tc2.jpg" alt="پیام رضایت یکی از اعضای مونتانا"></figure><figure class="ts"><img loading="lazy" decoding="async" src="/images/testimonials/tc3.jpg" alt="پیام رضایت یکی از اعضای مونتانا"></figure><figure class="ts"><img loading="lazy" decoding="async" src="/images/testimonials/tc4.jpg" alt="پیام رضایت یکی از اعضای مونتانا"></figure><figure class="ts"><img loading="lazy" decoding="async" src="/images/testimonials/tc5.jpg" alt="پیام رضایت یکی از اعضای مونتانا"></figure><figure class="ts"><img loading="lazy" decoding="async" src="/images/testimonials/tc7.jpg" alt="پیام رضایت یکی از اعضای مونتانا"></figure></div>
+        <button type="button" class="ts-nav ts-next" aria-label="بعدی">←</button>
+      </div>
+      <p class="cap">نتایج هر عضو به شرایط حساب و بازار بستگی داره و تضمینی برای آینده نیست.</p>
+    </div>
+  </section>
+
+  <!-- tech strip -->
+  <section class="techs" aria-label="ابزارها، بازارها و تکنولوژی‌های ما">
+    <p class="techs-t">ابزارها، بازارها و تکنولوژی‌هایی که باهاشون کار می‌کنیم</p>
+    <div class="techs-m"><div class="techs-tr"><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span><b>Claude</b><small>هوش مصنوعی</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="3" fill="#0b4a9e"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="8.6" fill="#fff">CME</text></svg><span><b>CME Group</b><small>بورس شیکاگو</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke-width="1.6"><path d="M6 3v18" stroke="#2ee6a6"/><rect x="4" y="7" width="4" height="8" rx="1" fill="#2ee6a6"/><path d="M12 5v14" stroke="#f87171"/><rect x="10" y="8" width="4" height="7" rx="1" fill="#f87171"/><path d="M18 2v16" stroke="#2ee6a6"/><rect x="16" y="4" width="4" height="9" rx="1" fill="#2ee6a6"/></g></svg><span><b>Futures</b><small>بازار فیوچرز</small></span></span><span class="tk"><img class="tki" src="/images/logo-metatrader5.png" alt="" width="34" height="34"><span><b>MetaTrader 5</b><small>پلتفرم معاملاتی</small></span></span><span class="tk"><img class="tkw" src="/images/logo-mql5.png" alt="MQL5" height="22"><span><small>زبان ربات‌نویسی</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3776AB" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg><span><b>Python</b><small>تحلیل داده و بک‌تست</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8eef8" d="M15.8654 8.2789c0 1.3541-1.0978 2.4519-2.452 2.4519-1.354 0-2.4519-1.0978-2.4519-2.452 0-1.354 1.0978-2.4518 2.452-2.4518 1.3541 0 2.4519 1.0977 2.4519 2.4519zM9.75 6H0v4.9038h4.8462v7.2692H9.75Zm8.5962 0H24l-5.1058 12.173h-5.6538z"/></svg><span><b>TradingView</b><small>چارت و داده</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span><b>Telegram</b><small>کانال و ربات‌ها</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8eef8" d="M16.922 0h2.623v18.104h-2.623zm-4.126 12.94h2.623v2.57h-2.623zm0-7.037h2.623v5.446h-2.623zm0 11.197h2.623v5.446h-2.623zM4.456 5.896h2.622V24H4.455zm4.213 2.559h2.623v2.57H8.67zm0 4.151h2.623v5.447H8.67zm0-11.187h2.623v5.446H8.67Z"/></svg><span><b>pandas</b><small>محاسبات کمّی</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8eef8" d="M10.315 4.876L6.3048 2.8517l-4.401 2.1965 4.1186 2.0683zm1.8381.9277l4.2045 2.1223-4.3622 2.1906-4.125-2.0718zm5.6153-2.9213l4.3193 2.1658-3.863 1.9402-4.2131-2.1252zm-1.859-.9329L12.021 0 8.1742 1.9193l4.0068 2.0208zm-3.0401 16.7443V24l4.7107-2.3507-.0053-5.3085zm4.7037-4.2057l-.0052-5.2528-4.6985 2.3356v5.2546zm5.6553-.9845v5.327l-4.0178 2.0052-.0029-5.3028zm0-1.8626V6.4214l-4.0253 2.001.0034 5.2633zM11.2062 11.571L8.0333 9.9756v6.895s-3.8804-8.2564-4.2399-8.998c-.0463-.0957-.2371-.2007-.2858-.2262C2.8118 7.2812.773 6.2485.773 6.2485V18.43l2.8204 1.5076v-6.3674s3.8392 7.3775 3.878 7.458c.0389.0807.4245.8582.8362 1.1314.5485.363 2.8992 1.7766 2.8992 1.7766z"/></svg><span><b>NumPy</b><small>محاسبات عددی</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#93a1b8" stroke-width="1.8"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><circle cx="7" cy="6.5" r="1" fill="#2ee6a6" stroke="none"/><circle cx="7" cy="17.5" r="1" fill="#2ee6a6" stroke="none"/></svg><span><b>VPS</b><small>سرورهای ۲۴ ساعته</small></span></span><span aria-hidden="true" class="dup"><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#D97757" d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span><b>Claude</b><small>هوش مصنوعی</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="4" width="22" height="16" rx="3" fill="#0b4a9e"/><text x="12" y="15.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="8.6" fill="#fff">CME</text></svg><span><b>CME Group</b><small>بورس شیکاگو</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><g stroke-width="1.6"><path d="M6 3v18" stroke="#2ee6a6"/><rect x="4" y="7" width="4" height="8" rx="1" fill="#2ee6a6"/><path d="M12 5v14" stroke="#f87171"/><rect x="10" y="8" width="4" height="7" rx="1" fill="#f87171"/><path d="M18 2v16" stroke="#2ee6a6"/><rect x="16" y="4" width="4" height="9" rx="1" fill="#2ee6a6"/></g></svg><span><b>Futures</b><small>بازار فیوچرز</small></span></span><span class="tk"><img class="tki" src="/images/logo-metatrader5.png" alt="" width="34" height="34"><span><b>MetaTrader 5</b><small>پلتفرم معاملاتی</small></span></span><span class="tk"><img class="tkw" src="/images/logo-mql5.png" alt="MQL5" height="22"><span><small>زبان ربات‌نویسی</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#3776AB" d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg><span><b>Python</b><small>تحلیل داده و بک‌تست</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8eef8" d="M15.8654 8.2789c0 1.3541-1.0978 2.4519-2.452 2.4519-1.354 0-2.4519-1.0978-2.4519-2.452 0-1.354 1.0978-2.4518 2.452-2.4518 1.3541 0 2.4519 1.0977 2.4519 2.4519zM9.75 6H0v4.9038h4.8462v7.2692H9.75Zm8.5962 0H24l-5.1058 12.173h-5.6538z"/></svg><span><b>TradingView</b><small>چارت و داده</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#26A5E4" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span><b>Telegram</b><small>کانال و ربات‌ها</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8eef8" d="M16.922 0h2.623v18.104h-2.623zm-4.126 12.94h2.623v2.57h-2.623zm0-7.037h2.623v5.446h-2.623zm0 11.197h2.623v5.446h-2.623zM4.456 5.896h2.622V24H4.455zm4.213 2.559h2.623v2.57H8.67zm0 4.151h2.623v5.447H8.67zm0-11.187h2.623v5.446H8.67Z"/></svg><span><b>pandas</b><small>محاسبات کمّی</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e8eef8" d="M10.315 4.876L6.3048 2.8517l-4.401 2.1965 4.1186 2.0683zm1.8381.9277l4.2045 2.1223-4.3622 2.1906-4.125-2.0718zm5.6153-2.9213l4.3193 2.1658-3.863 1.9402-4.2131-2.1252zm-1.859-.9329L12.021 0 8.1742 1.9193l4.0068 2.0208zm-3.0401 16.7443V24l4.7107-2.3507-.0053-5.3085zm4.7037-4.2057l-.0052-5.2528-4.6985 2.3356v5.2546zm5.6553-.9845v5.327l-4.0178 2.0052-.0029-5.3028zm0-1.8626V6.4214l-4.0253 2.001.0034 5.2633zM11.2062 11.571L8.0333 9.9756v6.895s-3.8804-8.2564-4.2399-8.998c-.0463-.0957-.2371-.2007-.2858-.2262C2.8118 7.2812.773 6.2485.773 6.2485V18.43l2.8204 1.5076v-6.3674s3.8392 7.3775 3.878 7.458c.0389.0807.4245.8582.8362 1.1314.5485.363 2.8992 1.7766 2.8992 1.7766z"/></svg><span><b>NumPy</b><small>محاسبات عددی</small></span></span><span class="tk"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#93a1b8" stroke-width="1.8"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><circle cx="7" cy="6.5" r="1" fill="#2ee6a6" stroke="none"/><circle cx="7" cy="17.5" r="1" fill="#2ee6a6" stroke="none"/></svg><span><b>VPS</b><small>سرورهای ۲۴ ساعته</small></span></span></span></div></div>
   </section>
 
   <!-- 3 keywords -->
   <section class="s" id="why">
     <div class="wrap">
-      <span class="kicker">ربات تریدینگ یعنی چی؟</span>
-      <h2>سه کلمه که روش ترید ما رو تعریف می‌کنن</h2>
+      <span class="kicker">سلاح‌های ما</span>
+      <h2>ربات تریدینگ: اتوماسیون، کوانتیتیتیو، الگوریتمیک</h2>
       <p class="lead lede">موسسات مالی و هج‌فاندهای بزرگ سال‌هاست که با الگوریتم و ربات معامله می‌کنن. ما همین ابزارها رو برای معامله‌گر ایرانی قابل‌دسترس می‌کنیم.</p>
       <div class="three">
         <div class="card pillar reveal">
@@ -315,7 +471,7 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
             <li>اطلاع‌رسانی مدیریت پوزیشن و خروج</li>
             <li>گزارش شفاف نتایج، سود و ضرر</li>
           </ul>
-          <a class="btn btn-tg" href="/go" data-b="3" rel="nofollow"><?php echo $tg; ?>دریافت سیگنال در کانال</a>
+          <a class="btn btn-tg" href="/go" data-b="3" data-join rel="nofollow"><?php echo $tg; ?>دریافت سیگنال در کانال</a>
         </div>
         <div class="card reveal">
           <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></div>
@@ -352,7 +508,7 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
           <li><span class="n">۳</span><div><b>همراهی تا خروج</b><span>جابه‌جایی حد ضرر، سیو سود و خروج هم اطلاع‌رسانی میشه.</span></div></li>
           <li><span class="n">۴</span><div><b>فیلتر روزهای پرریسک</b><span>روزهای خبرهای مهم و بازار ناآروم معامله نمی‌کنیم. گاهی بهترین معامله، معامله نکردنه.</span></div></li>
         </ul>
-        <a class="btn btn-tg" href="/go" data-b="4" rel="nofollow"><?php echo $tg; ?>عضویت و دریافت سیگنال</a>
+        <a class="btn btn-tg" href="/go" data-b="4" data-join rel="nofollow"><?php echo $tg; ?>عضویت و دریافت سیگنال</a>
       </div>
       <div>
         <div class="sig reveal" aria-label="نمونه‌ی پیام سیگنال">
@@ -403,7 +559,7 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
         <div class="reveal"><em>04 · optimize</em><b>بهینه‌سازی</b><span>پیدا کردن نقاط ضعف و جلوگیری از بیش‌برازش (Overfitting).</span></div>
         <div class="reveal"><em>05 · deploy</em><b>راه‌اندازی</b><span>نصب روی سرور (VPS) و مانیتورینگ اجرای زنده.</span></div>
       </div>
-      <p class="cap" style="text-align:start;margin-top:18px">برای سفارش ربات، توی کانال به پشتیبانی پیام بده تا یه جلسه‌ی بررسی استراتژی هماهنگ بشه.</p>
+            <div class="consult-cta"><button type="button" class="btn btn-tg" data-consult="ساخت ربات اختصاصی">درخواست مشاوره‌ی رایگان ساخت ربات</button></div>
     </div>
   </section>
 
@@ -419,23 +575,7 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
         <div class="card reveal"><h3>کدنویسی ربات</h3><p>ساخت اکسپرت در متاتریدر و استفاده از هوش مصنوعی برای نوشتن و دیباگ کد.</p></div>
         <div class="card reveal"><h3>بک‌تست و اجرا</h3><p>بک‌تست درست، شناخت بیش‌برازش و راه‌اندازی ربات روی سرور.</p></div>
       </div>
-    </div>
-  </section>
-
-  <!-- about -->
-  <section class="s" id="about">
-    <div class="wrap split">
-      <div>
-        <span class="kicker">پشت مونتانا</span>
-        <h2>از پایان‌نامه‌ی ترید الگوریتمیک تا کامیونیتی ربات تریدینگ</h2>
-        <ol class="timeline">
-          <li><b>دانشگاه تهران</b><span>فارغ‌التحصیل مهندسی صنایع، گرایش مالی، با پایان‌نامه در ترید الگوریتمیک. همون‌جا قدرت ربات‌های معامله‌گر و موسساتی که با این نرم‌افزارها بازار رو می‌گردونن رو از نزدیک دیدیم.</span></li>
-          <li><b>بروکرها و موسسات مالی</b><span>سال‌ها کار در بروکرها و هزاران حساب معامله‌گر؛ دیدیم معامله‌گرهای ضررده چه عادت‌هایی دارن و رمز موفقیت پایدار چیه.</span></li>
-          <li><b>هوش مصنوعی و ربات‌ها</b><span>با ابزارهای هوش مصنوعی استراتژی‌ها رو مدل‌سازی، کدنویسی و شبیه‌سازی کردیم و ربات‌هایی ساختیم که امروز روی سرور بروکرها کار می‌کنن.</span></li>
-          <li><b>امروز: مونتانا</b><span>هدفمون ساختن اولین و بزرگ‌ترین کامیونیتی ربات تریدینگ ایرانه؛ جایی برای یاد گرفتن، استفاده کردن و ساختن.</span></li>
-        </ol>
-      </div>
-      <div class="about-img reveal"><img loading="lazy" decoding="async" src="/images/mojtaba-hosseini-montana-trading-desk.jpg" alt="میز ترید مونتانا با مانیتورهای معاملاتی"></div>
+      <div class="consult-cta"><button type="button" class="btn btn-tg" data-consult="آموزش ترید الگوریتمیک">ثبت‌نام و مشاوره‌ی آموزش</button></div>
     </div>
   </section>
 
@@ -476,9 +616,9 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
   <section class="final" id="join">
     <div class="wrap">
       <span class="kicker">به کامیونیتی بپیوند</span>
-      <h2>آینده‌ی ترید، الگوریتمیکه</h2>
-      <p>به اولین کامیونیتی ربات تریدینگ ایران بپیوند. سیگنال بگیر، معامله‌هات رو خودکار کن، ربات خودت رو بساز یا یاد بگیر چطور بسازیش.</p>
-      <div class="ctas"><a class="btn btn-tg" href="/go" data-b="5" rel="nofollow"><?php echo $tg; ?>عضویت رایگان در کانال تلگرام</a></div>
+      <h2>هنوز می‌خوای دستی ترید کنی؟</h2>
+      <p>بازار مال ربات‌هاست. یا طرف اونا باش، یا خوراکشون. به اولین کامیونیتی ربات تریدینگ ایران بپیوند. سیگنال بگیر، معامله‌هات رو خودکار کن، ربات خودت رو بساز یا یاد بگیر چطور بسازیش.</p>
+      <div class="ctas"><button type="button" class="btn btn-ghost" data-consult="">درخواست مشاوره</button><a class="btn btn-tg" href="/go" data-b="5" rel="nofollow"><?php echo $tg; ?>عضویت رایگان در کانال تلگرام</a></div>
       <ul><li>عضویت رایگان</li><li>سیگنال و گزارش نتایج</li><li>پشتیبانی برای کپی ترید و ساخت ربات</li></ul>
     </div>
   </section>
@@ -486,12 +626,60 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="logo">M</span><span><b>MONTANA</b><small>ربات تریدینگ · الگوریتمیک و کوانتیتیتیو</small></span></a>
+    <a class="brand" href="#top"><img class="logo" src="/images/montana-logo.png" alt="" width="40" height="40"><span><b>MONTANA</b><small>ربات تریدینگ · الگوریتمیک و کوانتیتیتیو</small></span></a>
     <div class="links"><a href="/go" data-b="6" rel="nofollow">کانال تلگرام</a><a href="https://t.me/MontanaSupport" rel="nofollow noopener" target="_blank">پشتیبانی</a><a href="/privacy">حریم خصوصی</a></div>
     <p class="risk">معامله در بازارهای مالی ریسک از دست دادن سرمایه داره و نتایج گذشته تضمینی برای آینده نیست. محتوای این صفحه توصیه‌ی سرمایه‌گذاری نیست.</p>
   </div>
 </footer>
 
+<div class="cm" id="consult" hidden role="dialog" aria-modal="true" aria-labelledby="cmT">
+  <div class="cm-box">
+    <button type="button" class="cm-x" data-close aria-label="بستن">×</button>
+    <form id="cmForm" novalidate>
+      <h3 id="cmT">درخواست مشاوره</h3>
+      <p class="cm-sub">اطلاعاتت رو وارد کن تا وارد پیوی مشاور ما توی تلگرام بشی.</p>
+      <label>نام و نام خانوادگی<input name="name" autocomplete="name" required></label>
+      <label>شماره موبایل<input name="phone" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="09123456789" required></label>
+      <label>موضوع مشاوره<select name="topic"><option>ساخت ربات اختصاصی</option><option>کپی ترید با ربات</option><option>سیگنال</option><option>آموزش ترید الگوریتمیک</option></select></label>
+      <label>توضیح کوتاه (اختیاری)<textarea name="note" rows="3" placeholder="مثلاً استراتژی‌ت رو در یه خط بنویس"></textarea></label>
+      <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <p class="cm-err" id="cmErr" role="alert"></p>
+      <button type="submit" class="btn btn-tg cm-go">ثبت و ورود به پیوی تلگرام</button>
+      <small class="cm-fine">اطلاعاتت فقط برای تماس با خودت استفاده میشه.</small>
+    </form>
+    <div class="cm-done" id="cmDone" hidden>
+      <h3>✓ درخواستت ثبت شد</h3>
+      <p class="cm-sub">برای ادامه، توی تلگرام به مشاور ما پیام بده:</p>
+      <a class="btn btn-tg cm-go" href="https://t.me/Montanatraderr" target="_blank" rel="noopener"><?php echo $tg; ?>باز کردن پیوی تلگرام</a>
+      <small class="cm-fine ltr">t.me/Montanatraderr</small>
+    </div>
+  </div>
+</div>
+
+<div class="cm" id="joinM" hidden role="dialog" aria-modal="true" aria-labelledby="jmT">
+  <div class="cm-box">
+    <button type="button" class="cm-x" data-close aria-label="بستن">×</button>
+    <form id="jmForm" novalidate>
+      <h3 id="jmT">ثبت‌نام و دریافت سیگنال</h3>
+      <p class="cm-sub">برای ورود به کانال سیگنال، اطلاعات زیر رو وارد کن. کارشناس‌های ما برای شروع باهات در ارتباط خواهند بود.</p>
+      <input type="hidden" name="cap">
+      <label>نام و نام خانوادگی<input name="name" maxlength="60" autocomplete="name" required><em class="fe" data-e="name"></em></label>
+      <label>شماره موبایل<input name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" placeholder="09123456789" required><em class="fe" data-e="phone"></em></label>
+      <label>ایمیل (اختیاری)<input name="email" type="email" maxlength="120" dir="ltr" autocomplete="email" placeholder="name@example.com"><em class="fe" data-e="email"></em></label>
+      <label>سال تولد<select name="year" required><option value="">انتخاب کنید</option><option value="1390">۱۳۹۰</option><option value="1389">۱۳۸۹</option><option value="1388">۱۳۸۸</option><option value="1387">۱۳۸۷</option><option value="1386">۱۳۸۶</option><option value="1385">۱۳۸۵</option><option value="1384">۱۳۸۴</option><option value="1383">۱۳۸۳</option><option value="1382">۱۳۸۲</option><option value="1381">۱۳۸۱</option><option value="1380">۱۳۸۰</option><option value="1379">۱۳۷۹</option><option value="1378">۱۳۷۸</option><option value="1377">۱۳۷۷</option><option value="1376">۱۳۷۶</option><option value="1375">۱۳۷۵</option><option value="1374">۱۳۷۴</option><option value="1373">۱۳۷۳</option><option value="1372">۱۳۷۲</option><option value="1371">۱۳۷۱</option><option value="1370">۱۳۷۰</option><option value="1369">۱۳۶۹</option><option value="1368">۱۳۶۸</option><option value="1367">۱۳۶۷</option><option value="1366">۱۳۶۶</option><option value="1365">۱۳۶۵</option><option value="1364">۱۳۶۴</option><option value="1363">۱۳۶۳</option><option value="1362">۱۳۶۲</option><option value="1361">۱۳۶۱</option><option value="1360">۱۳۶۰</option><option value="1359">۱۳۵۹</option><option value="1358">۱۳۵۸</option><option value="1357">۱۳۵۷</option><option value="1356">۱۳۵۶</option><option value="1355">۱۳۵۵</option><option value="1354">۱۳۵۴</option><option value="1353">۱۳۵۳</option><option value="1352">۱۳۵۲</option><option value="1351">۱۳۵۱</option><option value="1350">۱۳۵۰</option><option value="1349">۱۳۴۹</option><option value="1348">۱۳۴۸</option><option value="1347">۱۳۴۷</option><option value="1346">۱۳۴۶</option><option value="1345">۱۳۴۵</option><option value="1344">۱۳۴۴</option><option value="1343">۱۳۴۳</option><option value="1342">۱۳۴۲</option><option value="1341">۱۳۴۱</option><option value="1340">۱۳۴۰</option><option value="1339">۱۳۳۹</option><option value="1338">۱۳۳۸</option><option value="1337">۱۳۳۷</option><option value="1336">۱۳۳۶</option><option value="1335">۱۳۳۵</option><option value="1334">۱۳۳۴</option><option value="1333">۱۳۳۳</option><option value="1332">۱۳۳۲</option><option value="1331">۱۳۳۱</option><option value="1330">۱۳۳۰</option><option value="1329">۱۳۲۹</option><option value="1328">۱۳۲۸</option><option value="1327">۱۳۲۷</option><option value="1326">۱۳۲۶</option><option value="1325">۱۳۲۵</option><option value="1324">۱۳۲۴</option><option value="1323">۱۳۲۳</option><option value="1322">۱۳۲۲</option><option value="1321">۱۳۲۱</option><option value="1320">۱۳۲۰</option></select><em class="fe" data-e="year"></em></label>
+      <label>سوال امنیتی: <span id="jmQ" class="ltr">۳ + ۴</span> چند میشه؟<input name="cap_ans" inputmode="numeric" maxlength="3" autocomplete="off" dir="ltr" required><em class="fe" data-e="cap"></em></label>
+      <input name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <p class="cm-err" id="jmErr" role="alert"></p>
+      <button type="submit" class="btn btn-tg cm-go">ثبت‌نام و ورود به کانال تلگرام</button>
+      <small class="cm-fine">اطلاعاتت فقط برای تماس با خودت استفاده میشه و در اختیار کسی قرار نمی‌گیره.</small>
+    </form>
+    <div class="cm-done" id="jmDone" hidden>
+      <h3>✓ ثبت‌نامت انجام شد</h3>
+      <p class="cm-sub">در حال باز کردن کانال سیگنال در تلگرام…</p>
+      <a class="btn btn-tg cm-go" href="/go?l=1" rel="nofollow">ورود به کانال تلگرام</a>
+    </div>
+  </div>
+</div>
 <div class="mbar"><a class="btn btn-tg" href="/go" data-b="7" rel="nofollow"><?php echo $tg; ?>عضویت رایگان در کانال تلگرام</a></div>
 
 <script>
@@ -502,6 +690,101 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
   els.forEach(function(e){io.observe(e)});
 })();
 </script>
+<script>
+(function(){
+  var irs=document.querySelectorAll("#irr [data-k]"),K=["usd","eur","goldGram","btc"],P=null;
+  function draw(){irs.forEach(function(e){var v=P&&P[K[+e.dataset.k]];if(v){e.textContent=Math.round(v).toLocaleString("fa-IR");e.classList.remove("na")}else{e.textContent="—";e.classList.add("na")}})}
+  function load(){fetch("/api/prices",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){var o=P;P=d;draw();if(o)irs.forEach(function(e){var k=K[+e.dataset.k];if(o[k]&&d[k]&&o[k]!==d[k]){e.style.color=d[k]>o[k]?"var(--acc)":"var(--loss)";setTimeout(function(){e.style.color=""},900)}})}).catch(draw)}
+  load();setInterval(load,60000);
+  var tv=document.getElementById("tv");if(!tv)return;
+  tv.innerHTML='<div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div>';
+  var s=document.createElement("script");s.src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js";s.async=true;
+  s.innerHTML=JSON.stringify({symbols:[["OANDA:XAUUSD","طلا"],["TVC:UKOIL","نفت برنت"],["FX:EURUSD","یورو / دلار"],["OANDA:XAGUSD","نقره"],["BITSTAMP:BTCUSD","بیت‌کوین"],["FX:GBPUSD","پوند / دلار"],["FOREXCOM:SPXUSD","S&P 500"],["FX:USDJPY","دلار / ین"]].map(function(x){return{proName:x[0],title:x[1]}}),showSymbolLogo:true,isTransparent:true,displayMode:"adaptive",colorTheme:"dark",locale:"fa_IR"});
+  tv.firstChild.appendChild(s);
+})();
+</script>
 <?php if (!$preview) echo '<script src="/track.js" defer></script>'; ?>
+<script>
+(function(){var im=document.querySelectorAll(".hero-bg img");if(im.length<2||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var i=0;setInterval(function(){im[i].classList.remove("on");i=(i+1)%im.length;im[i].classList.add("on")},3000)})();
+</script>
+<script>
+(function(){
+  var ring=document.querySelector(".harms.ring");if(!ring)return;
+  var cards=ring.children,n=cards.length,step=360/n,i=0,timer,dots=document.querySelector(".dots");
+  for(var k=0;k<n;k++){var d=document.createElement("i");dots.appendChild(d)}
+  function radius(){var w=ring.offsetWidth;return Math.round((w/2)/Math.tan(Math.PI/n))+40}
+  function place(){var r=radius();for(var k=0;k<n;k++)cards[k].style.transform="rotateY("+(k*step)+"deg) translateZ("+r+"px)";go()}
+  function go(){var r=radius();ring.style.transform="translateZ(-"+r+"px) rotateY("+(-i*step)+"deg)";var f=((i%n)+n)%n;for(var k=0;k<n;k++){cards[k].classList.toggle("front",k===f);dots.children[k].classList.toggle("on",k===f)}}
+  function next(){i++;go()}function prev(){i--;go()}
+  function auto(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(next,4000)}
+  document.getElementById("rNext").addEventListener("click",function(){next();auto()});
+  document.getElementById("rPrev").addEventListener("click",function(){prev();auto()});
+  var box=document.querySelector(".ringbox");box.addEventListener("mouseenter",function(){clearInterval(timer)});box.addEventListener("mouseleave",auto);
+  var sx=null;box.addEventListener("touchstart",function(e){sx=e.touches[0].clientX},{passive:true});
+  box.addEventListener("touchend",function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40){dx<0?next():prev();auto()}sx=null});
+  addEventListener("resize",place);place();auto();
+})();
+</script>
+<script>
+(function(){var im=document.querySelectorAll(".about-img img");if(im.length<2)return;var i=0;setInterval(function(){im[i].classList.remove("on");i=(i+1)%im.length;im[i].classList.add("on")},4500)})();
+</script>
+<script>
+(function(){
+  var m=document.getElementById("consult");if(!m)return;
+  var f=document.getElementById("cmForm"),done=document.getElementById("cmDone"),err=document.getElementById("cmErr"),last=null;
+  function open(t){last=document.activeElement;f.hidden=false;done.hidden=true;err.textContent="";if(t)f.topic.value=t;m.hidden=false;setTimeout(function(){f.name.focus()},30)}
+  function close(){m.hidden=true;if(last)last.focus()}
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-consult]");if(b){e.preventDefault();open(b.getAttribute("data-consult"))}});
+  m.addEventListener("click",function(e){if(e.target===m||e.target.closest("[data-close]"))close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)close()});
+  function fa2en(s){return String(s).replace(/[۰-۹]/g,function(d){return "۰۱۲۳۴۵۶۷۸۹".indexOf(d)}).replace(/[٠-٩]/g,function(d){return "٠١٢٣٤٥٦٧٨٩".indexOf(d)})}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();err.textContent="";
+    var name=f.name.value.trim(),phone=fa2en(f.phone.value).replace(/[\s\-()]/g,"").replace(/^(\+98|0098|98)(?=9\d{9}$)/,"0");
+    if(/^9\d{9}$/.test(phone))phone="0"+phone;
+    if(name.length<2){err.textContent="اسمت رو بنویس.";f.name.focus();return}
+    if(!/^09\d{9}$/.test(phone)){err.textContent="شماره موبایل باید ۱۱ رقم باشه و با ۰۹ شروع بشه.";f.phone.focus();return}
+    var b=f.querySelector(".cm-go");b.disabled=true;var fd=new FormData(f);fd.set("phone",phone);fetch("/consult",{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(d){b.disabled=false;if(d&&d.ok){ok();setTimeout(function(){location.href="https://t.me/Montanatraderr"},1200)}else err.textContent=(d&&d.error)||"ثبت نشد. دوباره امتحان کن."}).catch(function(){b.disabled=false;err.textContent="ثبت نشد. دوباره امتحان کن یا مستقیم تو تلگرام پیام بده."});
+  });
+  function ok(){f.hidden=true;done.hidden=false;if(window.gtag)gtag("event","consult_submit",{topic:f.topic.value})}
+})();
+</script>
+<script>
+(function(){
+  var m=document.getElementById("joinM");if(!m)return;
+  var f=document.getElementById("jmForm"),done=document.getElementById("jmDone"),err=document.getElementById("jmErr"),q=document.getElementById("jmQ"),last=null;
+  function fe(k,t){var e=f.querySelector('[data-e="'+k+'"]');if(e)e.textContent=t||""}
+  function clear(){["name","phone","email","year","cap"].forEach(function(k){fe(k,"")});err.textContent=""}
+  function newCap(d){if(d&&d.cap){f.cap.value=d.cap;q.textContent=d.a+" + "+d.b;f.cap_ans.value=""}}
+  function open(){last=document.activeElement;f.hidden=false;done.hidden=true;clear();m.hidden=false;fetch("/join",{cache:"no-store"}).then(function(r){return r.json()}).then(newCap).catch(function(){});setTimeout(function(){f.name.focus()},30)}
+  function close(){m.hidden=true;if(last)last.focus()}
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-join]");if(b){e.preventDefault();open()}});
+  m.addEventListener("click",function(e){if(e.target===m||e.target.closest("[data-close]"))close()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!m.hidden)close()});
+  f.addEventListener("submit",function(e){
+    e.preventDefault();clear();
+    if(f.name.value.trim().length<2){fe("name","نام و نام خانوادگی را وارد کنید.");f.name.focus();return}
+    var b=f.querySelector(".cm-go");b.disabled=true;var fd=new FormData(f),u=new URLSearchParams(location.search);["utm_source","utm_content","utm_campaign"].forEach(function(k){if(u.get(k))fd.set(k,u.get(k))});
+    fetch("/join",{method:"POST",body:fd}).then(function(r){return r.json()}).then(function(d){b.disabled=false;
+      if(d&&d.ok){f.hidden=true;done.hidden=false;if(window.gtag)gtag("event","signal_signup");setTimeout(function(){location.href=d.go||"/go?l=1"},900);return}
+      var es=(d&&d.errors)||{};Object.keys(es).forEach(function(k){fe(k,es[k])});if(es.form)err.textContent=es.form;newCap(d)})
+    .catch(function(){b.disabled=false;err.textContent="ثبت نشد. دوباره امتحان کن."});
+  });
+})();
+</script>
+<script>
+(function(){
+  var t=document.getElementById("tsTrack");if(!t)return;var timer;
+  function step(d){var c=t.querySelector(".ts");var w=c?c.offsetWidth+18:300;var max=t.scrollWidth-t.clientWidth;var cur=Math.abs(t.scrollLeft);
+    if(d>0&&cur>=max-5){t.scrollTo({left:0});return}t.scrollBy({left:(getComputedStyle(t).direction==="rtl"?-1:1)*d*w})}
+  document.querySelector(".ts-next").addEventListener("click",function(){step(1);auto()});
+  document.querySelector(".ts-prev").addEventListener("click",function(){step(-1);auto()});
+  function auto(){clearInterval(timer);if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(function(){step(1)},3500)}
+  t.addEventListener("mouseenter",function(){clearInterval(timer)});t.addEventListener("mouseleave",auto);
+  t.addEventListener("touchstart",function(){clearInterval(timer)},{passive:true});t.addEventListener("touchend",auto);
+  t.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){step(1);auto()}if(e.key==="ArrowRight"){step(-1);auto()}});
+  auto();
+})();
+</script>
 </body>
 </html>
