@@ -144,6 +144,29 @@ function send_photo(string $T, int $chat, string $file, string $text, ?array $ma
   if ($long) send_text($T, $chat, $text, $markup);
 }
 
+// Several photos from bot/img as one album (sendMediaGroup, 2 to 10). Uploads them the
+// first time and then reuses Telegram's file ids, like send_photo.
+function send_album(string $T, int $chat, array $files): void {
+  $media = []; $p = ['chat_id' => $chat]; $keys = [];
+  $cache = bot_store()['photos'] ?? [];
+  foreach (array_slice($files, 0, 10) as $i => $file) {
+    $path = __DIR__ . '/img/' . basename($file);
+    if (!is_file($path)) continue;
+    $key = basename($file) . '@' . filemtime($path);
+    $keys[] = $key;
+    if (!empty($cache[$key])) { $media[] = ['type' => 'photo', 'media' => $cache[$key]]; continue; }
+    $media[] = ['type' => 'photo', 'media' => "attach://f$i"];
+    $p["f$i"] = new CURLFile($path, 'image/jpeg', basename($file));
+  }
+  if (count($media) < 2) return;
+  $p['media'] = $media;
+  $r = tg($T, 'sendMediaGroup', $p, 60);
+  if (empty($r['ok'])) return;
+  $ids = [];
+  foreach ($r['result'] as $i => $msg) { $sizes = $msg['photo'] ?? []; if ($sizes && isset($keys[$i])) $ids[$keys[$i]] = end($sizes)['file_id']; }
+  if ($ids) bot_store(function (&$d) use ($ids) { foreach ($ids as $k => $id) $d['photos'][$k] = $id; });
+}
+
 function send_text(string $T, int $chat, string $text, ?array $markup = null): void {
   $p = ['chat_id' => $chat, 'text' => $text, 'disable_web_page_preview' => 'true'];
   if ($markup) $p['reply_markup'] = $markup;
@@ -183,6 +206,8 @@ function show_section(string $T, int $chat, array $C, string $key): void {
   $hasVideo = isset(bot_store()['videos'][vkey($C, $key)]);
   $delay = (int) ($C['step_delay'] ?? 3);
   $last = count($steps) - 1;
+  // A section's 'album': photos sent together before its text, like the testimonials under Results.
+  if (!empty($sec['album'])) send_album($T, $chat, $sec['album']);
   foreach ($steps as $i => $step) {
     if ($i) { tg($T, 'sendChatAction', ['chat_id' => $chat, 'action' => 'typing'], 5); sleep($delay); }
     send_photo($T, $chat, $step['photo'] ?? '', $step['text'], $i === $last && !$hasVideo ? $markup : null);
@@ -240,11 +265,47 @@ function broadcast(string $T, int $admin, int $msgId, string $lang, bool $auto =
   send_text($T, $admin, ($auto ? '🔁 ارسال خودکار: ' : '') . "📨 پیام برای کاربرهای $name فرستاده شد.\n\n✅ رسید: $ok\n🚫 ربات رو بلاک کرده بودن: " . count($blocked) . "\n⚠️ خطا: $failed");
 }
 
+// ---------- the message some time after /start (content 'later') ----------
+
+// Remembers that this user gets the 'later' message, once ever.
+function later_schedule(int $chat, array $C): ?int {
+  if (empty($C['later'])) return null;
+  return bot_store(function (&$d) use ($chat, $C) {
+    if (isset($d['later_sent'][(string) $chat]) || isset($d['later'][(string) $chat])) return null;
+    $due = time() + (int) ($C['later']['delay'] ?? 120);
+    $d['later'][(string) $chat] = ['due' => $due, 'lang' => $C['lang']];
+    return $due;
+  });
+}
+
+// Sends the 'later' messages that are due (only $chat's when given). Each is claimed
+// before sending, so two requests never send the same one.
+function later_send_due(string $T, ?int $chat = null): void {
+  $todo = bot_store(function (&$d) use ($chat) {
+    $out = [];
+    foreach ($d['later'] ?? [] as $id => $l) {
+      if ($chat !== null && (string) $chat !== (string) $id) continue;
+      if ((int) $l['due'] > time()) continue;
+      $out[$id] = $l;
+      unset($d['later'][$id]);
+      $d['later_sent'][$id] = time();
+    }
+    return $out;
+  });
+  foreach ($todo ?: [] as $id => $l) {
+    $C = bot_content((string) $l['lang']);
+    if (empty($C['later'])) continue;
+    send_photo($T, (int) $id, $C['later']['photo'] ?? '', $C['later']['text'], next_markup($C, $C['later']));
+  }
+}
+
 // Repeating follow-up (/auto_fa or /auto_en): every 'every' seconds the admin's saved
 // message is copied again to everyone of that language who hasn't signed up, joined
 // the channel or blocked the bot. Checked after each update the bot gets, so a send
 // can be late if nobody uses the bot around the time it's due.
 function auto_tick(string $T): void {
+  // 'later' messages whose own request didn't live long enough to send them.
+  later_send_due($T);
   foreach (BOT_LANGS as $lang) {
     $a = bot_store(function (&$d) use ($lang) {
       $a = $d['auto'][$lang] ?? null;
@@ -632,6 +693,12 @@ if ($cmd === 'start' || $cmd === 'menu') {
   count_visit($chat, 'start');
   bot_event($chat, $C['lang'], $cmd, $cmd === 'start' ? $arg : '');
   show_start($T, $chat, $C, $cmd === 'start');
+  // The 'later' message: this request waits for it; if it's cut short, a later request sends it.
+  if ($cmd === 'start' && ($due = later_schedule($chat, $C))) {
+    set_time_limit(max(60, $due - time() + 60));
+    sleep(max(0, $due - time()));
+    later_send_due($T, $chat);
+  }
   exit;
 }
 if ($cmd !== '' && is_section($C, $cmd)) {
