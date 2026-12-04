@@ -303,7 +303,30 @@ function later_send_due(string $T, ?int $chat = null): void {
 // message is copied again to everyone of that language who hasn't signed up, joined
 // the channel or blocked the bot. Checked after each update the bot gets, so a send
 // can be late if nobody uses the bot around the time it's due.
+// The bot's description, About line and command menu, from lib-content.php: set by the
+// bot itself with its saved token the first time it runs after they change (no need to
+// run setup.php). Persian for every Telegram app language.
+function profile_sync(string $T): void {
+  $C = bot_content('fa');
+  $want = md5(json_encode([$C['description'], $C['short_description'], $C['commands']], JSON_UNESCAPED_UNICODE));
+  $claimed = bot_store(function (&$d) use ($want) {
+    if (($d['profile_hash'] ?? '') === $want) return false;
+    $d['profile_hash'] = $want;
+    return true;
+  });
+  if (!$claimed) return;
+  $ok = true;
+  foreach (['', 'fa', 'en'] as $code) {
+    $l = $code !== '' ? ['language_code' => $code] : [];
+    $ok = !empty(tg($T, 'setMyDescription', ['description' => $C['description']] + $l)['ok']) && $ok;
+    $ok = !empty(tg($T, 'setMyShortDescription', ['short_description' => $C['short_description']] + $l)['ok']) && $ok;
+    $ok = !empty(tg($T, 'setMyCommands', ['commands' => array_map(fn($k, $v) => ['command' => $k, 'description' => $v], array_keys($C['commands']), $C['commands'])] + $l)['ok']) && $ok;
+  }
+  if (!$ok) bot_store(function (&$d) { unset($d['profile_hash']); });  // try again on the next update
+}
+
 function auto_tick(string $T): void {
+  profile_sync($T);
   // 'later' messages whose own request didn't live long enough to send them.
   later_send_due($T);
   foreach (BOT_LANGS as $lang) {
