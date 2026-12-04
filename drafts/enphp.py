@@ -1,7 +1,7 @@
 import re
 s=open('/home/user/art/en.html').read()
 idx=open('/home/user/Montana-landing/bluehost/index.php').read().split('\n')
-php_head='\n'.join(idx[0:2])+'\n'
+php_head=('\n'.join(idx[0:2])+'\n').replace('"/views.log"','"/views-en.log"')
 ga=[l for l in idx if 'googletagmanager' in l][0]
 def rep(a,b,count=1):
     global s
