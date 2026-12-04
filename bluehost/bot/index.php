@@ -300,6 +300,93 @@ function later_send_due(string $T, ?int $chat = null): void {
   }
 }
 
+// ---------- one-off campaigns: the Persian welcome again, to everyone ----------
+
+// Each campaign in lib-content.php ('campaigns') goes out once, the first time the bot
+// runs at or after its time: to every user who ever started the bot and hasn't blocked
+// it, the Persian welcome (motion video and caption), then 20 seconds later the menu.
+// Everyone it reaches is switched to Persian. Progress is saved as it goes, so if the
+// request is cut short a later request carries on without sending anyone a second copy.
+function campaign_tick(string $T): void {
+  $all = bot_content('fa')['campaigns'] ?? [];
+  foreach ($all as $cid => $cfg) {
+    if (time() < strtotime((string) $cfg['at'])) continue;
+    $run = bot_store(function (&$d) use ($cid) {
+      $c = $d['campaigns'][$cid] ?? [];
+      if (!empty($c['done'])) return false;
+      if (time() - (int) ($c['beat'] ?? 0) < 180) return false;  // another request is on it
+      $d['campaigns'][$cid]['beat'] = time();
+      $d['campaigns'][$cid]['started'] ??= time();
+      return true;
+    });
+    if ($run) { campaign_run($T, (string) $cid); return; }
+  }
+}
+
+function campaign_run(string $T, string $cid): void {
+  set_time_limit(0);
+  ignore_user_abort(true);
+  $C = bot_content('fa');
+  $d = bot_store();
+  $sentBefore = $d['campaigns'][$cid]['sent'] ?? [];
+  $ids = array_unique(array_map('strval', array_merge(array_keys($d['users'] ?? []), array_keys($d['lang'] ?? []))));
+  $ids = array_values(array_diff($ids, array_map('strval', array_keys($d['blocked'] ?? [])), array_map('strval', array_keys($sentBefore))));
+  $path = __DIR__ . '/img/' . basename((string) $C['start']['photo']);
+  $key = basename($path) . '@' . (is_file($path) ? filemtime($path) : 0);
+  $video = str_ends_with($path, '.mp4');
+  [$method, $field, $mime] = $video ? ['sendVideo', 'video', 'video/mp4'] : ['sendPhoto', 'photo', 'image/jpeg'];
+  $fileId = $d['photos'][$key] ?? null;
+  $queue = []; $done = []; $blocked = []; $failed = 0;
+  $flush = function () use (&$done, &$blocked, $cid) {
+    if (!$done && !$blocked) return;
+    $dn = $done; $bl = $blocked; $done = []; $blocked = [];
+    bot_store(function (&$d) use ($dn, $bl, $cid) {
+      foreach ($dn as $id) { $d['campaigns'][$cid]['sent'][$id] = 1; $d['lang'][$id] = 'fa'; }
+      foreach ($bl as $id) { $d['blocked'][$id] = time(); $d['campaigns'][$cid]['sent'][$id] = 0; }
+      $d['campaigns'][$cid]['beat'] = time();
+    });
+  };
+  $menu = function (array $upTo) use ($T, $C, &$queue) {
+    while ($queue && $queue[0][1] <= $upTo[0]) {
+      $id = (string) array_shift($queue)[0];
+      $p = ['chat_id' => $id, 'text' => $C['start']['menu_text'], 'reply_markup' => menu_markup($C)];
+      $r = tg($T, 'sendMessage', $p, 15);
+      if (($r['error_code'] ?? 0) === 429) { sleep((int) ($r['parameters']['retry_after'] ?? 5)); tg($T, 'sendMessage', $p, 15); }
+      usleep(40000);
+    }
+  };
+  foreach ($ids as $i => $id) {
+    $p = ['chat_id' => $id, 'caption' => $C['start']['text']];
+    if ($video) $p['supports_streaming'] = 'true';
+    $p[$field] = $fileId ?: new CURLFile($path, $mime, basename($path));
+    $r = tg($T, $method, $p, 60);
+    if (($r['error_code'] ?? 0) === 429) { sleep((int) ($r['parameters']['retry_after'] ?? 5)); $r = tg($T, $method, $p, 60); }
+    if (!empty($r['ok'])) {
+      if (!$fileId) {
+        $sizes = $r['result']['photo'] ?? [];
+        $fileId = $video ? ($r['result']['video']['file_id'] ?? null) : (end($sizes)['file_id'] ?? null);
+        if ($fileId) { $fid = $fileId; bot_store(function (&$d) use ($key, $fid) { $d['photos'][$key] = $fid; }); }
+      }
+      $done[] = $id; $queue[] = [$id, microtime(true) + 20];
+    } elseif (($r['error_code'] ?? 0) === 403) $blocked[] = $id;
+    else $failed++;
+    usleep(40000);
+    $menu([microtime(true)]);
+    if ($i % 25 === 24) $flush();
+  }
+  $flush();
+  if ($queue) { $last = end($queue)[1]; if ($last > microtime(true)) usleep((int) (($last - microtime(true)) * 1e6)); }
+  $menu([INF]);
+  $sum = bot_store(function (&$d) use ($cid, $failed) {
+    $d['campaigns'][$cid]['done'] = time();
+    $d['campaigns'][$cid]['failed'] = ($d['campaigns'][$cid]['failed'] ?? 0) + $failed;
+    $sent = $d['campaigns'][$cid]['sent'] ?? [];
+    return [count(array_filter($sent)), count($sent) - count(array_filter($sent)), $d['campaigns'][$cid]['failed']];
+  });
+  $admin = (int) (bot_store()['config']['admin_id'] ?? 0);
+  if ($admin) send_text($T, $admin, "📨 ارسال دوباره‌ی خوش‌آمد فارسی ($cid) تمام شد.\n\n✅ رسید: {$sum[0]}\n🚫 ربات رو بلاک کرده بودن: {$sum[1]}\n⚠️ خطا: {$sum[2]}");
+}
+
 // Repeating follow-up (/auto_fa or /auto_en): every 'every' seconds the admin's saved
 // message is copied again to everyone of that language who hasn't signed up, joined
 // the channel or blocked the bot. Checked after each update the bot gets, so a send
@@ -328,6 +415,7 @@ function profile_sync(string $T): void {
 
 function auto_tick(string $T): void {
   profile_sync($T);
+  campaign_tick($T);
   // 'later' messages whose own request didn't live long enough to send them.
   later_send_due($T);
   foreach (BOT_LANGS as $lang) {
