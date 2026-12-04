@@ -397,18 +397,6 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
     </div>
   </section>
 
-  <!-- good news / founder -->
-  <section class="s news" id="about" data-only="fa">
-    <div class="wrap split">
-      <div>
-        <span class="kicker">خبر خوب</span>
-        <h2>برای اولین بار در ایران، یکی از کوانت تریدرهای سابق یه کامیونیتی ربات تریدینگ راه انداخته</h2>
-        <p class="lead lede" style="margin-bottom:0">همون ابزارهایی که بانک‌ها و هج‌فاندها باهاش بازار رو می‌گردونن، حالا در دسترس شماست. مونتانا جاییه که ربات‌ها برای شما معامله می‌کنن، سیگنال میدن، و یاد می‌گیرید ربات خودتون رو بسازید.</p>
-        <a class="btn btn-tg" style="margin-top:26px" href="/go" data-b="8" rel="nofollow"><?php echo $tg; ?>به کامیونیتی بپیوند</a>
-      </div>
-      <div class="about-img reveal"><img class="on" loading="lazy" decoding="async" src="/images/mojtaba-hosseini-montana-dubai-office.jpg" alt="تیم مونتانا در حال بررسی منطق ربات روی مانیتور"><img loading="lazy" decoding="async" src="/images/mojtaba-hosseini-montana-trading-desk.jpg" alt="کار روی ربات‌های معاملاتی پشت میز ترید مونتانا"><img loading="lazy" decoding="async" src="/images/mojtaba-hosseini-montana-podcast.jpg" alt="مونتانا در استودیوی پادکست"></div>
-    </div>
-  </section>
   <!-- testimonials -->
   <section class="s tst" id="testimonials">
     <div class="wrap">
@@ -423,6 +411,18 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
     </div>
   </section>
 
+  <!-- good news / founder -->
+  <section class="s news" id="about" data-only="fa">
+    <div class="wrap split">
+      <div>
+        <span class="kicker">خبر خوب</span>
+        <h2>برای اولین بار در ایران، یکی از کوانت تریدرهای سابق یه کامیونیتی ربات تریدینگ راه انداخته</h2>
+        <p class="lead lede" style="margin-bottom:0">همون ابزارهایی که بانک‌ها و هج‌فاندها باهاش بازار رو می‌گردونن، حالا در دسترس شماست. مونتانا جاییه که ربات‌ها برای شما معامله می‌کنن، سیگنال میدن، و یاد می‌گیرید ربات خودتون رو بسازید.</p>
+        <a class="btn btn-tg" style="margin-top:26px" href="/go" data-b="8" rel="nofollow"><?php echo $tg; ?>به کامیونیتی بپیوند</a>
+      </div>
+      <div class="about-img reveal"><img class="on" loading="lazy" decoding="async" src="/images/mojtaba-hosseini-montana-dubai-office.jpg" alt="تیم مونتانا در حال بررسی منطق ربات روی مانیتور"><img loading="lazy" decoding="async" src="/images/mojtaba-hosseini-montana-trading-desk.jpg" alt="کار روی ربات‌های معاملاتی پشت میز ترید مونتانا"><img loading="lazy" decoding="async" src="/images/mojtaba-hosseini-montana-podcast.jpg" alt="مونتانا در استودیوی پادکست"></div>
+    </div>
+  </section>
   <!-- tech strip -->
   <section class="techs" aria-label="ابزارها، بازارها و تکنولوژی‌های ما">
     <p class="techs-t">ابزارها، بازارها و تکنولوژی‌هایی که باهاشون کار می‌کنیم</p>
