@@ -295,6 +295,7 @@ function later_send_due(string $T, ?int $chat = null): void {
   foreach ($todo ?: [] as $id => $l) {
     $C = bot_content((string) $l['lang']);
     if (empty($C['later'])) continue;
+    if (!empty($C['later']['album'])) send_album($T, (int) $id, $C['later']['album']);
     send_photo($T, (int) $id, $C['later']['photo'] ?? '', $C['later']['text'], next_markup($C, $C['later']));
   }
 }
