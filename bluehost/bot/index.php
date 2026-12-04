@@ -60,21 +60,16 @@ $C = bot_content(user_lang($update['callback_query']['from'] ?? $update['message
 
 // ---------- language ----------
 
-// The user's language. Once given, it sticks until they press the language button.
-// Everyone who started the bot before it had English is marked Persian (see
-// bot_flag_existing_fa); a new user gets Persian if their Telegram app is in Persian,
-// English otherwise. A ?start=fa / ?start=en link or the language button overrides it.
-// Telegram tells bots nothing about the user's country.
+// The user's language. Everyone gets Persian; only a ?start=en link (or the language
+// button, where one is shown) gives English. /start without that link switches the user
+// back to Persian, so users saved as English earlier get Persian too.
 function user_lang(array $from): string {
   $id = (int) ($from['id'] ?? 0);
   if (!$id) return 'fa';
-  $d = bot_store();
-  $lang = $d['lang'][(string) $id] ?? '';
+  $lang = bot_store()['lang'][(string) $id] ?? '';
   if (in_array($lang, BOT_LANGS, true)) return $lang;
-  $code = strtolower((string) ($from['language_code'] ?? ''));
-  $lang = isset($d['users'][(string) $id]) || str_starts_with($code, 'fa') ? 'fa' : 'en';
-  set_lang($id, $lang);
-  return $lang;
+  set_lang($id, 'fa');
+  return 'fa';
 }
 
 function set_lang(int $id, string $lang): void {
@@ -623,10 +618,10 @@ if ($from === $adminId && $adminId) {
   }
 }
 
-// t.me/Montanatraderbot?start=fa (or =en) opens the bot in that language, for ad links.
-if ($cmd === 'start' && in_array($arg, BOT_LANGS, true) && $arg !== $C['lang']) {
-  set_lang($from, $arg);
-  $C = bot_content($arg);
+// /start opens the bot in Persian; t.me/Montanatraderbot?start=en opens it in English.
+if ($cmd === 'start') {
+  $want = $arg === 'en' ? 'en' : 'fa';
+  if ($want !== $C['lang']) { set_lang($from, $want); $C = bot_content($want); }
 }
 if ($cmd === 'language' && !empty($C['lang_button'])) {
   switch_lang($T, $chat, $from, $C['lang'] === 'en' ? 'fa' : 'en');
