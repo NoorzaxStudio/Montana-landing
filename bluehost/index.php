@@ -340,8 +340,8 @@ h3{font-weight:700;color:var(--navy)}
 .brand .bw small{font-size:.68rem;color:var(--muted);font-weight:500;line-height:1}
 .brand .logo{box-shadow:0 0 0 1px var(--line2)}
 .btn{border-radius:10px}
-.btn-tg{background:var(--red);color:#fff;box-shadow:0 8px 24px rgba(181,32,46,.22)}
-.btn-tg:hover{background:#9c1a26;box-shadow:0 12px 30px rgba(181,32,46,.3)}
+.btn-tg{background:linear-gradient(120deg,#06578c 0%,#3a4fa0 45%,#f031a0 100%);color:#fff;box-shadow:0 8px 24px rgba(240,49,160,.22)}
+.btn-tg:hover{background:linear-gradient(120deg,#054a77 0%,#33468f 45%,#d82a8f 100%);box-shadow:0 12px 30px rgba(240,49,160,.32)}
 .btn-ghost{border-color:var(--line2);background:transparent;color:var(--text)}
 /* dark navy zones */
 .hero,.tape,.final,footer{--text:#ffffff;--muted:#c3cfda;--dim:#93a3b2;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.26);color:var(--text)}
