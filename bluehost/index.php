@@ -322,6 +322,8 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
 .ts-prev{right:-8px}.ts-next{left:-8px}
 @media (max-width:600px){.ts{width:82vw;height:330px}.ts-nav{display:none}}
 .tk>.tki{width:34px;height:34px;border-radius:8px;flex:none}.tk>.tkw{height:22px;width:auto;flex:none}
+.lang{font-size:.85rem;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px;margin-inline-start:auto;margin-inline-end:12px;font-family:ui-sans-serif,system-ui,sans-serif}
+.lang:hover{color:var(--text);border-color:var(--acc)}
 </style>
 </head>
 <body>
@@ -332,6 +334,7 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
     <nav class="nav" aria-label="بخش‌های صفحه">
       <a href="#manual">چرا ربات؟</a><a href="#about">درباره‌ی ما</a><a href="#services">خدمات</a><a href="#signal">سیگنال</a><a href="#copytrade">کپی ترید</a><a href="#custom-bot">ساخت ربات</a><a href="#education">آموزش</a>
     </nav>
+    <a class="lang" href="/en" hreflang="en" lang="en">EN</a>
     <a class="btn btn-tg btn-sm" href="/go" data-b="1" rel="nofollow"><?php echo $tg; ?>ورود به کانال</a>
   </div>
 </header>
