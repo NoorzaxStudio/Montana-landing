@@ -46,8 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       $steps = [
         'وب‌هوک' => tg($token, 'setWebhook', ['url' => $url, 'secret_token' => $secret, 'allowed_updates' => ['message', 'callback_query', 'chat_member', 'my_chat_member'], 'drop_pending_updates' => 'true']),
       ];
-      // English is the default; people whose Telegram app is in Persian see the Persian texts.
-      foreach (['en' => ['', 'انگلیسی (پیش‌فرض)'], 'fa' => ['fa', 'فارسی']] as $lang => [$code, $name]) {
+      // Persian for everyone (the default and Telegram apps set to Persian or English).
+      foreach ([['fa', '', 'پیش‌فرض'], ['fa', 'fa', 'تلگرام فارسی'], ['fa', 'en', 'تلگرام انگلیسی']] as [$lang, $code, $name]) {
         $C = bot_content($lang);
         $l = $code !== '' ? ['language_code' => $code] : [];
         $steps["توضیحات ربات · $name"] = tg($token, 'setMyDescription', ['description' => $C['description']] + $l);
