@@ -46,11 +46,11 @@ return [
       'menu_text' => "🔥 آماده‌اید Lord of Chart 🤖 به‌جای شما معامله کند؟\n\nاز دکمه‌های زیر انتخاب کنید 👇",
     ],
 
-    // Sent once to each user, 'delay' seconds after their first /start: photo (bot/img;
-    // text only while the file is missing) with the Myfxbook button.
+    // Sent once to each user, 'delay' seconds after their first /start.
     'later' => [
       'delay' => 120,
-      'photo' => 'transparency.jpg',
+      // Member messages sent as one album, then the text with the Myfxbook button.
+      'album' => ['testimonial-1.jpg', 'testimonial-2.jpg', 'testimonial-3.jpg', 'testimonial-4.jpg', 'testimonial-5.jpg', 'testimonial-6.jpg'],
       'text' => "🔍 ما مثل استادهای اینستاگرامی نیستیم.\n\nعملکرد ما کاملاً شفاف است: نتایج همه‌ی ربات‌های ما به‌صورت عمومی در Myfxbook ثبت می‌شود و هر کسی می‌تواند تک‌تک معاملات را ببیند.\n\n👇 عملکرد واقعی را خودتان بررسی کنید",
       'button' => ['text' => '📊 مشاهده عملکرد در Myfxbook', 'url_key' => 'results_url'],
     ],
