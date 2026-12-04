@@ -48,7 +48,7 @@ years="".join(f'<option value="{y}">{y}</option>' for y in range(2010,1940,-1))
 body=f'''<body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Montana, trading bots"><img class="logo" src="images/montana-logo.png" alt="" width="40" height="40"><span><b>MONTANA</b><small>Trading Bots</small></span></a>
+    <a class="brand" href="#top" aria-label="Montana FX, trading bots"><img class="logo" src="images/montana-logo.png" alt="" width="40" height="40"><span class="bw"><img class="wm" src="images/montana-fx-wordmark.png" alt="MONTANA FX" width="135" height="22"><small>Trading Bots</small></span></a>
     <nav class="nav" aria-label="Page sections">
       <a href="#manual">Why bots?</a><a href="#services">Services</a><a href="#signal">Signals</a><a href="#copytrade">Copy trading</a><a href="#custom-bot">Custom bots</a><a href="#education">Education</a>
     </nav>
@@ -63,6 +63,7 @@ body=f'''<body>
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="wrap">
       <div>
+        <img class="slogan" src="images/the-world-is-yours.png" alt="The world is yours" width="200" height="46">
         <p class="dyk">Did you know?</p>
         <h1 class="stat"><span class="big">82%</span> of all trades in financial markets are placed by algorithms!</h1>
         <p class="jab">So how exactly are you planning to get rich trading <s>by hand</s>?</p>
@@ -320,7 +321,7 @@ body=f'''<body>
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><img class="logo" src="images/montana-logo.png" alt="" width="40" height="40"><span><b>MONTANA</b><small>Trading Bots · Algorithmic &amp; Quantitative</small></span></a>
+    <a class="brand" href="#top"><img class="logo" src="images/montana-logo.png" alt="" width="40" height="40"><span class="bw"><img class="wm" src="images/montana-fx-wordmark.png" alt="MONTANA FX" width="159" height="26"><small>Trading Bots · Algorithmic &amp; Quantitative</small><img class="slogan" src="images/the-world-is-yours.png" alt="The world is yours" width="130" height="30"></span></a>
     <div class="links"><a href="{JOIN}" data-b="6" rel="nofollow">Telegram channel</a><a href="https://t.me/MontanaSupport" rel="nofollow noopener" target="_blank">Support</a><a href="/privacy">Privacy</a><a href="index.html" hreflang="fa" lang="fa">فارسی</a></div>
     <p class="risk">Trading financial markets carries a risk of losing capital, and past results are no guarantee of future returns. Nothing on this page is investment advice.</p>
   </div>

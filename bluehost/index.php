@@ -324,13 +324,68 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
 .tk>.tki{width:34px;height:34px;border-radius:8px;flex:none}.tk>.tkw{height:22px;width:auto;flex:none}
 .lang{font-size:.85rem;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:4px 12px;margin-inline-start:auto;margin-inline-end:12px;font-family:ui-sans-serif,system-ui,sans-serif}
 .lang:hover{color:var(--text);border-color:var(--acc)}
+
+/* ===== formal theme: ink, gold, cream (Montana FX) ===== */
+:root{--bg:#0d1016;--bg2:#12161e;--card:#151922;--line:rgba(214,180,106,.13);--line2:rgba(214,180,106,.26);--text:#ece6d8;--muted:#a29e93;--dim:#7b776e;--acc:#d6b46a;--acc2:#f1dca6;--gold:#d6b46a;--loss:#e0656a;--gain:#42c287;--r:12px}
+h1,h2,.final h2{font-family:"Markazi Text",Vazirmatn,serif;font-weight:700;letter-spacing:0}
+h2{font-size:clamp(2rem,4.4vw,3rem);line-height:1.3}
+.final h2{font-size:clamp(2.2rem,5vw,3.4rem)}
+h3{font-weight:700}
+.kicker{color:var(--acc);font-weight:600;letter-spacing:.04em;font-size:.85rem;border-bottom:1px solid var(--line2);padding-bottom:4px}
+.top{background:rgba(13,16,22,.9);border-bottom:1px solid var(--line2)}
+.brand .bw{display:flex;flex-direction:column;gap:3px}
+.brand .wm{height:26px;width:auto}
+.brand .bw small{font-size:.68rem;color:var(--muted);font-weight:500;line-height:1}
+footer .brand .wm{height:26px}
+.btn{border-radius:10px}
+.btn-tg{background:linear-gradient(180deg,#e0c27e,#c9a457);color:#17130a;box-shadow:0 8px 28px rgba(214,180,106,.18)}
+.btn-tg:hover{box-shadow:0 12px 36px rgba(214,180,106,.3)}
+.btn-ghost{border-color:var(--line2);background:transparent}
+.hero:before{background:none}
+.hero-bg img{filter:grayscale(.75) contrast(1.05)}
+.hero-bg:after{background:linear-gradient(270deg,rgba(13,16,22,.93) 0%,rgba(13,16,22,.7) 45%,rgba(13,16,22,.4) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
+.slogan{display:block;height:46px;width:auto;margin:0 0 18px}
+.hero h1.stat{font-size:clamp(2rem,4.2vw,3.1rem);line-height:1.35}
+.hero h1.stat .big{font-family:"Markazi Text",Vazirmatn,serif;font-size:clamp(4.2rem,11vw,7.4rem);line-height:1;background:linear-gradient(180deg,#f1dca6,#c9a457);-webkit-background-clip:text;background-clip:text;color:transparent}
+.jab{color:var(--acc2);font-weight:700}
+.dyk{border-color:var(--line2);color:var(--acc2)}
+.vs{box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.vs-head{background:rgba(214,180,106,.06)}
+.vs-row span:nth-child(2){color:#d98b8e}
+.harms.ring .card{background:#151922}
+.harms.ring .card.front{border-color:rgba(214,180,106,.55);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 0 1px rgba(214,180,106,.2)}
+.harms .card{border-color:rgba(214,180,106,.16)}
+.dots i.on{background:var(--acc)}
+.tape{background:#12161e}
+.irr{background:#11151c}
+.techs{background:#11151c}
+.svc .main{background:linear-gradient(160deg,rgba(214,180,106,.12),#151922 55%);border-color:rgba(214,180,106,.4)}
+.badge{background:var(--acc);color:#17130a}
+.ico,.checks .n{background:rgba(214,180,106,.1);color:var(--acc)}
+.pillar:nth-child(2) .ico{background:rgba(241,220,166,.08);color:var(--acc2)}
+.pillar:nth-child(3) .ico{background:rgba(214,180,106,.14);color:var(--acc)}
+.flow .card:before{border-color:rgba(214,180,106,.45)}
+.callout{border-color:rgba(214,180,106,.3);background:rgba(214,180,106,.05)}
+.callout svg{color:var(--acc)}
+.pipe em{color:var(--acc)}
+.news{background:linear-gradient(180deg,rgba(214,180,106,.05),transparent 60%)}
+.final{background:#0a0c11}
+.final:before{background:radial-gradient(600px 300px at 50% 100%,rgba(214,180,106,.12),transparent 70%)}
+.final .slogan{margin:0 auto 14px;height:40px}
+footer{background:#0a0c11}
+footer .slogan{height:30px;margin:6px 0 0}
+.cm input:focus,.cm select:focus,.cm textarea:focus{box-shadow:0 0 0 3px rgba(214,180,106,.18)}
+.sig-h .av{background:linear-gradient(135deg,#e0c27e,#c9a457);color:#17130a}
+.bubble .buy,.bubble .tp{color:var(--gain)}
+.mk .up{color:var(--gain)}.mk .dn{color:var(--loss)}
+.lang:hover{border-color:var(--acc)}
 </style>
 </head>
 <body>
 <?php $tg = '<svg class="tg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5Z"/></svg>'; ?>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="مونتانا، ربات تریدینگ"><img class="logo" src="/images/montana-logo.png" alt="" width="40" height="40"><span><b>MONTANA</b><small>ربات تریدینگ</small></span></a>
+    <a class="brand" href="#top" aria-label="مونتانا، ربات تریدینگ"><img class="logo" src="/images/montana-logo.png" alt="" width="40" height="40"><span class="bw"><img class="wm" src="/images/montana-fx-wordmark.png" alt="MONTANA FX" width="135" height="22"><small>ربات تریدینگ</small></span></a>
     <nav class="nav" aria-label="بخش‌های صفحه">
       <a href="#manual">چرا ربات؟</a><a href="#about">درباره‌ی ما</a><a href="#services">خدمات</a><a href="#signal">سیگنال</a><a href="#copytrade">کپی ترید</a><a href="#custom-bot">ساخت ربات</a><a href="#education">آموزش</a>
     </nav>
@@ -346,6 +401,7 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
     <div class="grid-bg" aria-hidden="true"></div>
     <div class="wrap">
       <div>
+        <img class="slogan" src="/images/the-world-is-yours.png" alt="The world is yours" width="200" height="46">
         <p class="dyk">آیا می‌دانستید؟</p>
         <h1 class="stat"><span class="big">۸۲٪</span> معاملات بازارهای مالی رو ربات‌ها انجام میدن!</h1>
         <p class="jab">پس شما چطور می‌خواید با <s>ترید دستی</s> ثروت بسازید؟</p>
@@ -634,7 +690,7 @@ footer .risk{flex-basis:100%;margin:0;line-height:1.9}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><img class="logo" src="/images/montana-logo.png" alt="" width="40" height="40"><span><b>MONTANA</b><small>ربات تریدینگ · الگوریتمیک و کوانتیتیتیو</small></span></a>
+    <a class="brand" href="#top"><img class="logo" src="/images/montana-logo.png" alt="" width="40" height="40"><span class="bw"><img class="wm" src="/images/montana-fx-wordmark.png" alt="MONTANA FX" width="159" height="26"><small>ربات تریدینگ · الگوریتمیک و کوانتیتیتیو</small><img class="slogan" src="/images/the-world-is-yours.png" alt="The world is yours" width="130" height="30"></span></a>
     <div class="links"><a href="/go" data-b="6" rel="nofollow">کانال تلگرام</a><a href="https://t.me/MontanaSupport" rel="nofollow noopener" target="_blank">پشتیبانی</a><a href="/privacy">حریم خصوصی</a></div>
     <p class="risk">معامله در بازارهای مالی ریسک از دست دادن سرمایه داره و نتایج گذشته تضمینی برای آینده نیست. محتوای این صفحه توصیه‌ی سرمایه‌گذاری نیست.</p>
   </div>
