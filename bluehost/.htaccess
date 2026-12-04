@@ -13,6 +13,9 @@ RewriteEngine On
 
 RewriteRule ^api/prices/?$ prices.php [L]
 RewriteRule ^go/?$ go.php [L]
+RewriteRule ^en/?$ en.php [L]
+RewriteRule ^consult/?$ consult.php [L]
+RewriteRule ^join/?$ join.php [L]
 RewriteRule ^admin/?$ admin.php [L]
 RewriteRule ^lead/?$ mentorship.php [L]
 RewriteRule ^ct/?$ signal.php [NC,L]
