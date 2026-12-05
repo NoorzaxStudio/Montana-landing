@@ -23,8 +23,8 @@ return [
   // or a start link ending in ?start=fa). The old Persian mentorship texts are in
   // archive/telegram-bot-mentorship-fa. ----------
   'fa' => [
-    // Lord of Chart channel: the button at the end of the sign-up.
-    'channel_url' => 'https://t.me/+Wdv39t-7LFc1OWVk',
+    // Persian channel: the button at the end of the sign-up.
+    'channel_url' => 'https://t.me/+1c5ycCZE6_I5NTdk',
     'results_url' => 'https://www.myfxbook.com/members/Montanatrader/montanagold/12274497',
     'support_url' => 'https://t.me/Montanatraderr',
 
