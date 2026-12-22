@@ -10,6 +10,7 @@ AddType application/manifest+json .webmanifest
 </FilesMatch>
 
 RewriteEngine On
+RewriteRule ^landing/?$ landing.html [L]
 
 RewriteRule ^api/prices/?$ prices.php [L]
 RewriteRule ^go/?$ go.php [L]
