@@ -1,3 +1,4 @@
+import { Testimonials } from "./testimonials";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Tools } from "./tools";
@@ -17,6 +18,7 @@ export default function Campaign() {
     <div id="campaign" lang="fa" dir="rtl">
       <Hero />
       <Comparison />
+      <Testimonials />
       <Process />
       <Technology />
       <SignalDetails />
