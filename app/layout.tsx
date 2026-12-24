@@ -150,6 +150,26 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <head>
+        <script
+          id="yektanet-analytics"
+          dangerouslySetInnerHTML={{
+            __html: `
+              if (["/landing", "/landing/", "/landing.html"].includes(window.location.pathname)
+                  && !document.getElementById("ua-script-8v991D0o")) {
+                !function (t, e, n) {
+                  t.yektanetAnalyticsObject = n, t[n] = t[n] || function () {
+                    t[n].q.push(arguments)
+                  }, t[n].q = t[n].q || [];
+                  var a = new Date, r = a.getFullYear().toString() + "0" + a.getMonth() + "0" + a.getDate() + "0" + a.getHours(),
+                      c = e.getElementsByTagName("script")[0], s = e.createElement("script");
+                  s.id = "ua-script-8v991D0o"; s.dataset.analyticsobject = n;
+                  s.async = 1; s.type = "text/javascript";
+                  s.src = "https://cdn.yektanet.ir/rg_woebegone/scripts_v3/8v991D0o/rg.complete.js?v=" + r, c.parentNode.insertBefore(s, c)
+                }(window, document, "yektanet");
+              }
+            `,
+          }}
+        />
         <script dangerouslySetInnerHTML={{ __html: earlyTheme }} />
         <script
           type="application/ld+json"
