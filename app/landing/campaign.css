@@ -423,7 +423,7 @@
   font-weight: 700;
   font-display: swap;
 }
-#campaign :is(#manual, #principles),
+#campaign :is(#manual, #principles, #testimonials),
 #campaign .yk-techs {
   --line: rgba(18, 57, 78, 0.12);
   --line2: rgba(18, 57, 78, 0.22);
@@ -438,22 +438,22 @@
   line-height: 1.85;
   color: var(--text);
 }
-#campaign :is(#manual, #principles) {
+#campaign :is(#manual, #principles, #testimonials) {
   background: #eef1f4;
   padding: 64px 0;
   border-top: 1px solid var(--line);
 }
-#campaign :is(#manual, #principles) .yk-wrap {
+#campaign :is(#manual, #principles, #testimonials) .yk-wrap {
   max-width: 1160px;
   width: 100%;
   padding: 0 20px;
 }
-#campaign :is(#manual, #principles) span,
+#campaign :is(#manual, #principles, #testimonials) span,
 #campaign .yk-techs span:not(.yk-tk) {
   margin: 0;
   color: inherit;
 }
-#campaign :is(#manual, #principles) .yk-kicker {
+#campaign :is(#manual, #principles, #testimonials) .yk-kicker {
   display: inline-block;
   color: var(--acc);
   font-weight: 700;
@@ -461,28 +461,28 @@
   letter-spacing: 0.02em;
   margin-bottom: 8px;
 }
-#campaign :is(#manual, #principles) h2 {
+#campaign :is(#manual, #principles, #testimonials) h2 {
   font-size: clamp(1.6rem, 3.6vw, 2.4rem);
   line-height: 1.45;
   margin: 0 0 14px;
   font-weight: 800;
 }
-#campaign :is(#manual, #principles) .yk-lede {
+#campaign :is(#manual, #principles, #testimonials) .yk-lede {
   color: var(--muted);
   max-width: 720px;
   margin: 0 0 40px;
   font-size: 1.05rem;
 }
-#campaign :is(#manual, #principles) h2 {
+#campaign :is(#manual, #principles, #testimonials) h2 {
   font-size: clamp(2rem, 4.4vw, 3rem);
   line-height: 1.3;
   color: var(--navy);
 }
-#campaign :is(#manual, #principles) h2 {
+#campaign :is(#manual, #principles, #testimonials) h2 {
   font-family: SignalMarkazi, SignalVazir, serif;
   font-weight: 700;
 }
-#campaign :is(#manual, #principles) .yk-kicker {
+#campaign :is(#manual, #principles, #testimonials) .yk-kicker {
   color: var(--red);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -932,17 +932,17 @@
     font-size: 11px;
     text-wrap: balance;
   }
-  #campaign :is(#manual, #principles) {
+  #campaign :is(#manual, #principles, #testimonials) {
     padding: 34px 0;
   }
-  #campaign :is(#manual, #principles) .yk-wrap {
+  #campaign :is(#manual, #principles, #testimonials) .yk-wrap {
     padding: 0 4%;
   }
-  #campaign :is(#manual, #principles) h2 {
+  #campaign :is(#manual, #principles, #testimonials) h2 {
     font-size: clamp(26px, 7vw, 34px);
     line-height: 1.45;
   }
-  #campaign :is(#manual, #principles) .yk-lede {
+  #campaign :is(#manual, #principles, #testimonials) .yk-lede {
     font-size: 15px;
     margin-bottom: 20px;
   }
@@ -1071,3 +1071,191 @@
 #campaign .yk-report-links .yk-results:hover {
   background: #206182;
 }
+
+#campaign #testimonials {
+  --pink: #f031a0;
+}
+#campaign #testimonials .tg-h small {
+  display: inline;
+}
+#campaign #testimonials .tg-h .tg-av {
+  color: white;
+}
+#campaign #testimonials .tg-h span {
+  margin: 0;
+}
+#campaign #testimonials .cap {
+  font-size: 0.78rem;
+  color: var(--dim);
+  text-align: center;
+  margin-top: 12px;
+}
+#campaign #testimonials .ts-wrap {
+  position: relative;
+}
+#campaign #testimonials .ts-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding: 6px 2px 18px;
+  scrollbar-width: none;
+}
+#campaign #testimonials .ts-track::-webkit-scrollbar {
+  display: none;
+}
+#campaign #testimonials .ts {
+  flex: none;
+  width: 320px;
+  height: 325px;
+  margin: 0;
+  scroll-snap-align: center;
+  border-radius: 22px;
+  border: 1px solid var(--line2);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  background: #0e1621;
+}
+#campaign #testimonials .tg-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #17212b;
+  border-bottom: 1px solid #0b1118;
+}
+#campaign #testimonials .tg-h b {
+  display: block;
+  font-size: 0.88rem;
+  color: #fff;
+}
+#campaign #testimonials .tg-h small {
+  color: #6c7883;
+  font-size: 0.72rem;
+}
+#campaign #testimonials .tg-av {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5aa7e6, #3a6fa8);
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+#campaign #testimonials .tg-b {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 12px;
+  background:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%20fill%3D%22none%22%20stroke%3D%22%239fd9c8%22%20stroke-opacity%3D%22.16%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%20%3Cpath%20d%3D%22M14%2030%20L46%2016%20L38%2046%20L30%2036%20Z%20M30%2036%20L46%2016%22/%3E%20%3Cpath%20d%3D%22M110%2014%20l4%209%2010%201%20-7%207%202%2010%20-9%20-5%20-9%205%202%20-10%20-7%20-7%2010%20-1z%22/%3E%20%3Cpath%20d%3D%22M70%2070%20c-6-8-18-2-12%208%20l12%2012%2012-12%20c6-10-6-16-12-8z%22/%3E%20%3Ccircle%20cx%3D%22128%22%20cy%3D%2278%22%20r%3D%2212%22/%3E%3Cpath%20d%3D%22M128%2071%20v14%20M124%2074%20h6%20a3%203%200%200%201%200%206%20h-6%20a3%203%200%200%200%200%206%20h6%22/%3E%20%3Cpath%20d%3D%22M18%2092%20v30%20M14%2098%20h8%20v16%20h-8z%20M36%20100%20v26%20M32%20106%20h8%20v12%20h-8z%22/%3E%20%3Cpath%20d%3D%22M62%20132%20l14%20-10%2010%208%2018%20-16%20M98%20114%20h6%20v6%22/%3E%20%3Cpath%20d%3D%22M132%20120%20a10%2010%200%201%200%2014%2014%20a12%2012%200%200%201%20-14%20-14z%22/%3E%20%3Ccircle%20cx%3D%2284%22%20cy%3D%2230%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%22150%22%20cy%3D%2250%22%20r%3D%222%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%22150%22%20r%3D%222.5%22/%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22150%22%20r%3D%222%22/%3E%20%3Cpath%20d%3D%22M60%2040%20l6%206%20M66%2040%20l-6%206%22/%3E%20%3C/svg%3E")
+      0 0/160px 160px,
+    linear-gradient(160deg, #1b3a3f 0%, #16303f 45%, #1d2a45 100%);
+}
+#campaign #testimonials .tgm {
+  max-width: 86%;
+  padding: 7px 11px 5px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  line-height: 1.75;
+  color: #fff;
+  background: #182533;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  align-self: flex-end;
+  border-bottom-left-radius: 4px;
+}
+#campaign #testimonials .tgm.out {
+  background: #2b5278;
+  align-self: flex-start;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 4px;
+}
+#campaign #testimonials .tgm i {
+  display: block;
+  font-style: normal;
+  font-size: 0.66rem;
+  color: #6d8399;
+  text-align: left;
+  direction: ltr;
+}
+#campaign #testimonials .tgm.hl {
+  box-shadow:
+    0 0 0 2px #f5b942,
+    0 0 18px rgba(245, 185, 66, 0.35);
+  font-weight: 700;
+}
+#campaign #testimonials .ts-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-60%);
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--line2);
+  background: rgba(15, 23, 37, 0.92);
+  color: var(--text);
+  font: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+#campaign #testimonials .ts-nav:hover {
+  border-color: var(--acc);
+  color: var(--acc);
+}
+#campaign #testimonials .ts-prev {
+  right: -8px;
+}
+#campaign #testimonials .ts-next {
+  left: -8px;
+}
+@media (max-width: 600px) {
+  #campaign #testimonials .ts {
+    width: 82vw;
+    height: 330px;
+  }
+  #campaign #testimonials .ts-nav {
+    display: none;
+  }
+}
+#campaign #testimonials .ts-nav {
+  background: #fff;
+  color: var(--navy);
+  border-color: var(--line2);
+}
+#campaign #testimonials .ts-nav:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+#campaign #testimonials .tgm.hl {
+  box-shadow:
+    0 0 0 2px var(--pink),
+    0 0 18px rgba(240, 49, 160, 0.35);
+}
+#campaign #testimonials .ts {
+  box-shadow: 0 18px 44px rgba(18, 41, 58, 0.22);
+}
+@font-face {
+  font-family: SignalFeedback;
+  src: url(/yektanet/feedback-bold.woff2);
+  font-weight: 700;
+}
+#campaign #testimonials h2 {
+  text-wrap: wrap;
+}
+#campaign #testimonials .tgm.hl,
+#campaign #testimonials .tg-h b,
+#campaign #testimonials .tg-av,
+#campaign #testimonials .yk-kicker {
+  font-family: SignalFeedback, SignalVazir, Tahoma, sans-serif;
+  font-weight: 700;
+}
+@media(min-width:1100px){#campaign #testimonials h2{font-size:45px;line-height:1.3867}}
