@@ -3,6 +3,9 @@ import Image from "next/image";
 import { Tools } from "./tools";
 import { Markets } from "./markets";
 import "./campaign.css";
+const resultsUrl =
+  "https://www.myfxbook.com/members/Montanatrader/montanagold/12274497";
+
 export const metadata: Metadata = {
   title: { absolute: "کانال رایگان سیگنال مونتانا در تلگرام" },
   description:
@@ -82,8 +85,15 @@ function Hero() {
             </p>
             <div className="yk-desktop">
               <p>
-                عضویت و دریافت سیگنال رایگانه. می‌تونی قبل از هر تصمیمی گزارش
-                سود و ضرر رو هم ببینی.
+                عضویت و دریافت سیگنال رایگانه.{" "}
+                <a
+                  className="yk-proof"
+                  href={resultsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  نتایج مونتانا در Myfxbook
+                </a>
               </p>
               <a
                 className="yk-tg"
@@ -344,11 +354,22 @@ function Report() {
           <div>
             <h2>هم سودها رو می‌بینی، هم ضررها رو</h2>
             <p>
-              برای بررسی عملکرد مونتانا، یکی از سیگنال‌های قبلی کانال رو باز کن.
-              قیمت ورود و حدهای اولیه رو با پیام‌های بعدی و نتیجه نهایی مقایسه
-              کن. توی گزارش‌ها، معامله‌هایی که با ضرر بسته شدن هم می‌بینی.
+              برای بررسی سود و ضرر حساب MontanaGold، گزارش معاملات رو در
+              Myfxbook ببین. برای دنبال کردن سیگنال‌ها و پیام‌های ورود و خروج هم
+              به کانال تلگرام سر بزن.
             </p>
             <div className="yk-report-links">
+              <a
+                className="yk-tg yk-results"
+                href={resultsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                مشاهده نتایج در Myfxbook{" "}
+                <span dir="ltr" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
               <a
                 className="yk-tg"
                 href="https://t.me/traderr_Montana"

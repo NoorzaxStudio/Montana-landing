@@ -1050,3 +1050,24 @@
   width: auto;
   height: 22px;
 }
+#campaign main a.yk-proof {
+  color: #b6ecff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#campaign .yk-report-links .yk-results {
+  flex-basis: 100%;
+  color: #fff;
+  background: #15455f;
+  border: 1px solid #78d7ff;
+}
+#campaign .yk-results span {
+  color: #97e3ff;
+  margin: 0;
+}
+#campaign main a.yk-proof:hover {
+  color: #fff;
+}
+#campaign .yk-report-links .yk-results:hover {
+  background: #206182;
+}
