@@ -806,13 +806,8 @@
   padding-inline: 16px;
   gap: 9px;
 }
-#campaign .yk-report-links .yk-support {
-  background: #a6e9df;
-  color: #092e3d;
-}
-#campaign .yk-report-links .yk-support:hover {
-  background: #cef8ef;
-}
+
+
 @media (prefers-reduced-motion: no-preference) {
   #campaign main article > strong {
     animation: labelIn 0.65s ease-out both;
@@ -1259,3 +1254,134 @@
   font-weight: 700;
 }
 @media(min-width:1100px){#campaign #testimonials h2{font-size:45px;line-height:1.3867}}
+#campaign main.gold-hero {
+  background: radial-gradient(ellipse at 22% 52%,#17495e88,transparent 58%),radial-gradient(#85cbff16 1px, transparent 1px) 0 0/24px 24px,#071d30;
+  padding: clamp(44px,5vw,85px) 0;
+  text-align:right;
+}
+#campaign .gold-layout,#campaign .audit{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:6%}
+#campaign .gold-layout article{margin:0;min-width:0}
+#campaign .gold-layout strong{justify-content:flex-start;color:#9be2ff}
+#campaign .gold-layout strong::before{background:#ffcf74}
+#campaign .gold-layout strong::after{display:none}
+#campaign .gold-layout h1{font-size:clamp(34px,3.8vw,54px);line-height:1.44;margin:17px 0}
+#campaign .gold-layout em{color:#ffda8b}
+#campaign .gold-layout p{line-height:2;margin:0;text-wrap:pretty}
+#campaign .gold-action{width:fit-content;text-align:center;max-width:100%}
+#campaign .gold-action .yk-tg{margin:26px 0 9px}
+#campaign .gold-note{font-size:14px;color:#ceefff}
+#campaign .gold-layout small{margin-top:19px;color:#aac0d1}
+#campaign .gold-chart{border:1px solid #90d9ff44;background:linear-gradient(130deg,#14364c,#091b2f);padding:20px 24px 15px;border-radius:22px;box-shadow:0 25px 55px #03142688;min-width:0}
+#campaign .gold-meta{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+#campaign .gold-meta b{display:flex;align-items:center;gap:9px;font:700 18px Arial;letter-spacing:1px}
+#campaign .gold-meta i{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#fff1bc,#ffc356 52%,#bc7919);box-shadow:0 0 14px #ffcf7455}
+#campaign .gold-chart svg{display:block;width:100%;margin:16px auto 10px}
+#campaign .gold-caption{border-top:1px solid #ffffff21;padding-top:12px;color:#c3d6e5;text-align:center;font-size:13px}
+#campaign .gold-ping{opacity:.3;transform-origin:300px 131px}
+@media(prefers-reduced-motion:no-preference){#campaign .gold-ping{animation:goldpulse 2s ease-out infinite}}
+@keyframes goldpulse{from{transform:scale(.5);opacity:.6}to{transform:scale(1.6);opacity:0}}
+#campaign #transparency{background:white;padding:58px 0}
+#campaign .audit span{color:#a62339;font-weight:bold}
+#campaign .audit h2{margin:10px 0}
+#campaign .audit a{display:inline-block;background:#123d56;color:white;border-radius:10px;padding:10px 20px;margin-top:18px;font-weight:bold}
+#campaign .audit a:hover{background:#09679a}
+#campaign .audit dl{display:grid;direction:ltr;grid-template-columns:auto 1fr;margin:0;border:1px solid #dfe9ef;background:#f6fafc;border-radius:16px;padding:4px 20px}
+#campaign .audit :is(dt,dd){margin:0;padding:16px 0;border-bottom:1px solid #dfe9ef}
+#campaign .audit dt{color:#076c92;font:700 15px/2 Arial}
+#campaign .audit dd{direction:rtl;font-size:15px}
+#campaign .audit :is(dt,dd):last-of-type{border:none}
+#campaign #transparency .audit-note{margin:16px auto 0;font-size:13px}
+@media(max-width:900px){
+ #campaign .gold-layout,#campaign .audit{grid-template-columns:1fr;gap:26px}
+ #campaign main.gold-hero{text-align:center;padding:32px 0}
+ #campaign .gold-layout article,#campaign .gold-action,#campaign .gold-chart{width:100%;max-width:520px;margin:auto}
+ #campaign .gold-layout strong{justify-content:center}
+ #campaign .gold-layout strong::after{display:block;background:#ffcf74}
+ #campaign .gold-layout h1{font-size:clamp(27px,8vw,41px);margin:12px 0}
+ #campaign .gold-layout p{font-size:16px;text-wrap:balance}
+ #campaign .gold-layout small{margin-top:8px}
+ #campaign .gold-chart{padding:14px}
+ #campaign .gold-meta,#campaign .gold-meta b{font-size:15px}
+ #campaign .audit dl{padding:0 10px;column-gap:9px}
+ #campaign .audit dt,#campaign .audit dd{font-size:13px}
+}
+#campaign .gold-meta span{color:#e2f5ff;font-size:inherit}
+
+#campaign .gold-layout h1{font-size:clamp(31px,3vw,44px);margin:14px 0 0;text-wrap:balance;line-height:1.55}
+#campaign .gold-layout h1 em{display:inline-block;font-size:1.5em;line-height:1.1;vertical-align:middle;color:#ffda82}
+@media(prefers-reduced-motion:no-preference){
+ #campaign .gold-layout h1 em{animation:stat-pop 3.6s ease-in-out infinite}
+}
+@keyframes stat-pop{0%,55%,100%{transform:scale(1)}25%{transform:scale(1.09);text-shadow:0 0 25px #ffc44aaa}}
+#campaign .gold-layout p{font-size:clamp(21px,2vw,29px);font-weight:bold;line-height:1.6;color:white;text-wrap:balance}
+#campaign .gold-layout p b{color:#85e0ff}
+#campaign .yk-vs [role=row]{gap:0;padding:0;align-items:stretch}
+#campaign .yk-vs [role=row]>span{display:flex;align-items:center;padding:13px 15px}
+#campaign .yk-vs [role=row]>span+span{border-inline-start:1px solid #c8d6e0}
+#campaign .yk-vs .yk-vs-head>span+span{border-color:#ffffff4d}
+#campaign #transparency{background:radial-gradient(ellipse at 18% 0%,#11586a,transparent 65%),#081d32;color:white;padding:64px 0}
+#campaign .audit h2{color:white;font-size:clamp(30px,3vw,44px);line-height:1.5}
+#campaign .audit h2 em{color:#65e8c9}
+#campaign .audit span{color:#ffda82}
+#campaign .audit p{color:#d3e6f4;line-height:2}
+#campaign .audit .report-open{background:#ffda82;color:#10273c;box-shadow:0 8px 26px #ffbe4126}
+#campaign .report-open:hover{background:#ffe5a7;transform:translateY(-2px)}
+#campaign .audit small{margin-top:14px}
+#campaign .report-panel{padding:22px;border:1px solid #89e8da66;border-radius:20px;box-shadow:0 20px 50px #00172977;background:linear-gradient(140deg,#164459,#0a2439);min-width:0}
+#campaign .report-title{display:flex;align-items:center;justify-content:space-between;font:700 20px Arial;padding-bottom:18px}
+#campaign .report-title span{font:700 14px Arial;color:#71f1dc}
+#campaign .audit dl{background:transparent;border:none;border-top:1px solid #ffffff33;border-radius:0;padding:0}
+#campaign .audit :is(dt,dd){border-color:#ffffff26}
+#campaign .audit dt{color:#a7eaff}
+#campaign .audit dd{color:white}
+#campaign .account-chart{width:100%;height:auto;border-radius:9px;margin-bottom:12px}
+#campaign .account-chart[hidden]{display:none}
+@media(max-width:700px){
+ #campaign .yk-vs [role=row]>span{padding:10px 4px;justify-content:center}
+ #campaign .gold-layout h1{font-size:clamp(23px,6.6vw,32px)}
+ #campaign .gold-layout p{font-size:clamp(19px,5.3vw,23px)}
+ #campaign .report-panel{padding:14px}
+ #campaign .report-title{font-size:17px}
+}
+#campaign .gold-layout h1 {margin-bottom:22px}
+#campaign .gold-story {min-width:0;max-width:510px;margin:auto}
+#campaign .gold-story p {font-size:clamp(16px,1.35vw,19px);font-weight:400;color:#dcebf6;line-height:1.95;text-wrap:pretty;margin:0 auto 18px}
+#campaign .gold-story p b {color:#ffda82}
+#campaign .gold-story .gold-chart {max-width:365px;margin:auto;padding:12px 16px}
+#campaign .gold-story .gold-meta,#campaign .gold-story .gold-meta b {font-size:14px}
+#campaign .gold-story .gold-chart svg {margin:6px auto}
+#campaign .gold-story .gold-caption {font-size:12px;padding-top:7px}
+#campaign .audit .audit-heading {display:inline-block;font-size:clamp(24px,2.25vw,32px);line-height:1.6;transform-origin:right center}
+#campaign .audit .audit-heading::after {content:"";display:block;width:100%;height:3px;border-radius:4px;background:linear-gradient(90deg,transparent,#ffda82);transform-origin:right}
+#campaign .audit .report-open {position:relative;overflow:hidden;vertical-align:middle;box-shadow:0 0 22px #ffc44d55}
+@media (prefers-reduced-motion:no-preference) {
+ #campaign .audit-heading {animation:audit-breathe 3.8s ease-in-out infinite}
+ #campaign .audit-heading::after {animation:audit-line 3.8s ease-in-out infinite}
+ #campaign .audit .report-open {animation:audit-halo 3.8s ease-in-out infinite}
+ #campaign .audit .report-open::after {content:"";position:absolute;inset:-30% auto -30% 0;width:22%;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:audit-shine 4.5s ease-in-out infinite;pointer-events:none}
+}
+@keyframes audit-breathe {50%{transform:scale(1.055);text-shadow:0 0 18px #ffcf7477}}
+@keyframes audit-line {0%,100%{transform:scaleX(.45)}50%{transform:scaleX(1)}}
+@keyframes audit-halo {50%{box-shadow:0 0 0 5px #ffcd651c,0 0 34px #ffbd4290}}
+@keyframes audit-shine {0%,60%{transform:translateX(-180%) skewX(-20deg)}95%,100%{transform:translateX(580%) skewX(-20deg)}}
+#campaign .gold-layout .gold-income {width:fit-content;max-width:100%}
+#campaign .gold-income::after {
+  content:"";
+  display:block;
+  height:3px;
+  margin-top:7px;
+  border-radius:50%;
+  background:linear-gradient(90deg,#ffce6544,#ffda82 24%,#ffe4a0 76%,#ffce6544);
+  box-shadow:0 2px 9px #ffcd6438;
+}
+@media(max-width:900px){#campaign .gold-layout .gold-income{margin-inline:auto}}
+#campaign .yk-ticker-shell{position:relative;overflow:hidden}
+#campaign .yk-local-ticker{position:absolute;inset:0;display:grid;align-items:center;background:#12394e;direction:ltr;overflow:hidden}
+#campaign .yk-ready + .yk-local-ticker{display:none}
+#campaign .yk-local-ticker>div{display:flex;width:max-content;animation:yk-quote-flow 32s linear infinite}
+#campaign .yk-local-ticker>div>div{display:flex;justify-content:space-around;min-width:100vw}
+#campaign .yk-local-ticker span{padding:0 32px;border-right:1px solid #ffffff36;white-space:nowrap;color:#f5fbff;font-size:15px}
+#campaign .yk-local-ticker b{color:#7ce6d2;margin-right:10px}
+#campaign .yk-local-ticker:hover>div{animation-play-state:paused}
+@keyframes yk-quote-flow{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){#campaign .yk-local-ticker>div{animation:none}}
