@@ -117,7 +117,8 @@ if (empty($_SESSION['ok'])) {
 if (($_GET['pg'] ?? '') === 'bot') { require __DIR__ . '/admin-bot.php'; exit; }
 // main landing, the mentorship page at /lead ("mentor") or the signal page now at /CT ("lead":
 // it was /lead until 2026-10-22, so its history in views-lead.log and engage.log keeps that name).
-$PG = in_array($_GET['pg'] ?? '', ['lead', 'mentor', 'en'], true) ? $_GET['pg'] : 'main';
+$PG = in_array($_GET['pg'] ?? '', ['lead', 'mentor', 'en', 'landing'], true) ? $_GET['pg'] : 'main';
+$landing = $PG === 'landing';
 $FORM = $PG === 'lead' || $PG === 'mentor';  // pages with the sign-up form
 $range = $_GET['r'] ?? '7';
 $ranges = ['1' => 'امروز', '7' => '۷ روز', '30' => '۳۰ روز', 'all' => 'همه'];
@@ -135,9 +136,9 @@ function read_tsv(string $f, string $from, string $bot): array {
   }
   return $out;
 }
-$views = read_tsv(['main' => "$DIR/views.log", 'lead' => "$DIR/views-lead.log", 'mentor' => "$DIR/views-mentorship.log", 'en' => "$DIR/views-en.log"][$PG], $from, $BOT);
+$views = $landing ? [] : read_tsv(['main' => "$DIR/views.log", 'lead' => "$DIR/views-lead.log", 'mentor' => "$DIR/views-mentorship.log", 'en' => "$DIR/views-en.log"][$PG], $from, $BOT);
 // Telegram clicks, split by the page they came from (/lead sends people to /go after the form).
-$jumps = array_values(array_filter(read_tsv("$DIR/clicks.log", $from, $BOT), fn($j) => (preg_match('#/(lead|ct|signal)\b#i', $j['ref']) === 1) === $FORM));
+$jumps = $landing ? [] : array_values(array_filter(read_tsv("$DIR/clicks.log", $from, $BOT), fn($j) => (preg_match('#/(lead|ct|signal)\b#i', $j['ref']) === 1) === $FORM));
 
 // Leads from the form pages, in one file; mentorship rows carry "mentor" in a 10th column.
 $LEADS = "$DIR/leads.csv";
@@ -175,6 +176,12 @@ if (is_file("$DIR/engage.log")) {
     $s['seen'] = array_values(array_unique(array_merge($s['seen'], $r['seen'])));
     $s['join'] = max($s['join'], $r['join']); if (!empty($r['btn'])) $s['btns'][$r['btn']] = 1;
     $s['clk'] = array_merge($s['clk'], $r['clk'] ?? []); $s['total'] = max($s['total'], $r['total']);
+    if ($landing) {
+      $s['visitor'] = $r['visitor'] ?? '';
+      $s['source'] = $r['utm'] ?? '';
+      $s['campaign'] = $r['campaign'] ?? '';
+      foreach (['support', 'results'] as $key) $s[$key] = max($s[$key] ?? 0, $r[$key] ?? 0);
+    }
     unset($s);
   }
 }
@@ -184,6 +191,19 @@ $median = $n ? $secs[intdiv($n, 2)] : 0;
 $bounce = $n ? count(array_filter($S, fn($s) => $s['sec'] < 10)) : 0;
 $mobile = count(array_filter($S, fn($s) => $s['w'] < 768));
 $joinVisits = count(array_filter($S, fn($s) => $s['join'] > 0));
+if ($landing) {
+  $views = $S;
+  $jumps = array_filter($S, fn($v) => $v['join'] > 0);
+  $unique = count(array_unique(array_filter(array_column($S, 'visitor'))));
+  $campaigns = [];
+  foreach ($S as $visit) {
+    $key = ($visit['source'] ?: $visit['ref']) . ' / ' . ($visit['campaign'] ?: '—');
+    if (!isset($campaigns[$key])) $campaigns[$key] = [0, 0];
+    $campaigns[$key][0]++;
+    if ($visit['join']) $campaigns[$key][1]++;
+  }
+  arsort($campaigns);
+}
 $nv = count($views); $nj = count($jumps); $nl = count($leads);
 
 $SECTIONS = [1 => 'بالای صفحه (هیرو)', 2 => 'ترید دستی و جدول مقایسه', 3 => 'رضایت اعضا', 4 => 'خبر خوب (معرفی)', 5 => 'نوار ابزارها و تکنولوژی', 6 => 'سلاح‌های ما', 7 => 'خدمات', 8 => 'سیگنال', 9 => 'کپی ترید', 10 => 'ساخت ربات', 11 => 'آموزش', 12 => 'اصول ما', 13 => 'سوالات متداول', 14 => 'دعوت پایانی', 15 => 'پایین صفحه (فوتر)'];
@@ -201,6 +221,10 @@ if ($PG === 'mentor') {
   // The mentorship landing (mentorship.php) at /lead.
   $SECTIONS = [1 => 'بالای صفحه (هیرو)', 2 => 'چرا مونتانا', 3 => 'نقشه راه', 4 => 'معرفی دوره', 5 => 'نظرات و نتایج', 6 => 'معرفی استاد', 7 => 'فرم ثبت‌نام', 8 => 'سوالات متداول', 9 => 'پایین صفحه (فوتر)'];
   $BUTTONS = [1 => 'هدر: ثبت‌نام رایگان', 2 => 'هیرو: ثبت‌نام رایگان در منتورشیپ', 3 => 'معرفی دوره: رزرو جای رایگان', 4 => 'سوالات متداول: ثبت‌نام رایگان', 5 => 'دکمه چسبان پایین موبایل'];
+}
+if ($landing) {
+  $SECTIONS = [1 => 'بالای صفحه', 'نرخ بازار', 'جدول مقایسه', 'رضایت اعضا', 'نحوه کار ربات', 'ابزارها', 'جزئیات سیگنال', 'اصول ما', 'گزارش عملکرد', 'سؤالات متداول', 'پایین صفحه'];
+  $BUTTONS = [1 => 'هدر', 'بالای صفحه', 'گزارش عملکرد'];
 }
 $reach = []; foreach ($SECTIONS as $i => $_) $reach[$i] = $n ? count(array_filter($S, fn($s) => in_array($i, $s['seen'], true))) : 0;
 $depth = []; for ($p = 10; $p <= 100; $p += 10) $depth[$p] = $n ? count(array_filter($S, fn($s) => $s['scroll'] >= $p)) : 0;
@@ -265,7 +289,7 @@ page_start('پنل آمار مونتانا'); ?>
 <div class="wrap">
 <header class="top">
   <div><div class="brand">MONTANA</div><h1>پنل آمار سایت</h1></div>
-  <div class="tabs"><?php foreach (['main' => 'صفحه اصلی', 'en' => 'انگلیسی (/en)', 'mentor' => 'منتورشیپ (/lead)', 'lead' => 'سیگنال (/CT)', 'bot' => 'ربات تلگرام'] as $k => $lbl) echo '<a class="' . ($k === $PG ? 'on' : '') . '" href="?pg=' . h($k) . '&r=' . h($range) . '">' . h($lbl) . '</a>'; ?></div>
+  <div class="tabs"><?php foreach (['main' => 'صفحه اصلی', 'landing' => 'لندینگ تبلیغات', 'en' => 'انگلیسی (/en)', 'mentor' => 'منتورشیپ (/lead)', 'lead' => 'سیگنال (/CT)', 'bot' => 'ربات تلگرام'] as $k => $lbl) echo '<a class="' . ($k === $PG ? 'on' : '') . '" href="?pg=' . h($k) . '&r=' . h($range) . '">' . h($lbl) . '</a>'; ?></div>
   <div class="tabs"><?php foreach ($ranges as $k => $lbl) echo '<a class="' . ($k === $range ? 'on' : '') . '" href="?pg=' . h($PG) . '&r=' . h($k) . '">' . h($lbl) . '</a>'; ?>
     <a href="?logout=1">خروج</a></div>
 </header>
@@ -276,25 +300,41 @@ page_start('پنل آمار مونتانا'); ?>
   <div class="kpi"><b><?= fa_num($nl) ?></b><span>فرم ثبت‌نام پر شده</span></div>
   <div class="kpi"><b><?= fa_num($pct($nl, $nv)) ?>٪</b><span>نرخ ثبت‌نام</span></div>
 <?php else: ?>
-  <div class="kpi"><b><?= fa_num($nj) ?></b><span>کلیک روی دکمه عضویت</span></div>
+  <div class="kpi"><b><?= fa_num($nj) ?></b><span><?= $landing ? 'بازدیدهای دارای کلیک کانال' : 'کلیک روی دکمه عضویت' ?></span></div>
   <div class="kpi"><b><?= fa_num($pct($nj, $nv)) ?>٪</b><span>نرخ کلیک عضویت</span></div>
 <?php endif; ?>
+<?php if ($landing): ?>
+  <div class="kpi"><b><?= fa_num($unique) ?></b><span>مرورگر یکتا با شناسه ذخیره‌شده</span></div>
+  <div class="kpi"><b><?= fa_num(array_sum(array_column($S, 'join'))) ?></b><span>کل کلیک‌های کانال</span></div>
+  <div class="kpi"><b><?= fa_num(array_sum(array_column($S, 'support'))) ?></b><span>کلیک پشتیبانی</span></div>
+  <div class="kpi"><b><?= fa_num(array_sum(array_column($S, 'results'))) ?></b><span>کلیک Myfxbook</span></div>
+<?php else: ?>
   <div class="kpi"><b><?= fa_num($nOpen) ?></b><span>تلگرام باز شد</span></div>
   <div class="kpi"><b><?= fa_num($nStuck) ?></b><span>تلگرام باز نشد (گیر کرد)</span></div>
   <div class="kpi"><b><?= fa_num($pct($nInApp, $nj)) ?>٪</b><span>کلیک از داخل اپ‌ها (WebView)</span></div>
+<?php endif; ?>
   <div class="kpi"><b><?= $fmt_t($median) ?></b><span>زمان ماندن (میانه)</span></div>
   <div class="kpi"><b><?= fa_num($pct($bounce, $n)) ?>٪</b><span>خروج زیر ۱۰ ثانیه</span></div>
   <div class="kpi"><b><?= fa_num($pct($mobile, $n)) ?>٪</b><span>بازدید با موبایل</span></div>
 </div>
 
 <div class="card">
+  <?php if ($landing): ?>
+  <h2>عملکرد تبلیغات</h2>
+  <p class="sub">هر بار بارگذاری صفحه یک بازدید است. نرخ کلیک بر اساس بازدیدهای دارای حداقل یک کلیک کانال محاسبه می‌شود. عضویت قطعی تلگرام قابل تشخیص نیست.</p>
+  <table><tr><th>منبع / کمپین</th><th>بازدید</th><th>بازدید با کلیک کانال</th><th>نرخ کلیک</th></tr>
+  <?php foreach ($campaigns as $name => [$visits, $joined]): ?>
+    <tr><td><?= h($name) ?></td><td><?= fa_num($visits) ?></td><td><?= fa_num($joined) ?></td><td><?= fa_num($pct($joined, $visits)) ?>٪</td></tr>
+  <?php endforeach; ?></table>
+</div><div class="card">
+<?php endif; ?>
   <h2>نقشه حرارتی</h2>
   <p class="sub">رنگ کنار صفحه: چند درصد بازدیدکننده‌ها تا آن ارتفاع اسکرول کرده‌اند. نقطه‌ها: محل کلیک‌ها. (<?= fa_num($n) ?> بازدید ثبت‌شده)</p>
   <div class="tabs" style="margin-bottom:12px">
     <a href="#" class="on" data-dev="m">موبایل (<?= fa_num(count($clkM)) ?> کلیک)</a>
     <a href="#" data-dev="d">دسکتاپ (<?= fa_num(count($clkD)) ?> کلیک)</a>
   </div>
-  <div class="heatwrap"><div class="heat" id="heat"><iframe id="pv" src="<?= ['main' => '/?preview=1', 'en' => '/en?preview=1', 'lead' => '/CT?preview=1', 'mentor' => '/lead?preview=1'][$PG] ?>" title="پیش‌نمایش صفحه" loading="lazy"></iframe><canvas id="cv"></canvas></div></div>
+  <div class="heatwrap"><div class="heat" id="heat"><iframe id="pv" src="<?= ['main' => '/?preview=1', 'landing' => '/landing?preview=1', 'en' => '/en?preview=1', 'lead' => '/CT?preview=1', 'mentor' => '/lead?preview=1'][$PG] ?>" title="پیش‌نمایش صفحه" loading="lazy"></iframe><canvas id="cv"></canvas></div></div>
   <div class="legend"><span>کم</span><i></i><span>زیاد</span></div>
 </div>
 
