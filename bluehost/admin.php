@@ -119,7 +119,7 @@ if (($_GET['pg'] ?? '') === 'bot') { require __DIR__ . '/admin-bot.php'; exit; }
 // it was /lead until 2026-10-22, so its history in views-lead.log and engage.log keeps that name).
 $PG = in_array($_GET['pg'] ?? '', ['lead', 'mentor', 'en', 'landing'], true) ? $_GET['pg'] : 'main';
 $landing = $PG === 'landing';
-$FORM = $PG === 'lead' || $PG === 'mentor';  // pages with the sign-up form
+$FORM = $PG === 'lead' || $PG === 'mentor' || $landing;  // pages with the sign-up form
 $range = $_GET['r'] ?? '7';
 $ranges = ['1' => 'امروز', '7' => '۷ روز', '30' => '۳۰ روز', 'all' => 'همه'];
 if (!isset($ranges[$range])) $range = '7';
@@ -140,13 +140,31 @@ $views = $landing ? [] : read_tsv(['main' => "$DIR/views.log", 'lead' => "$DIR/v
 // Telegram clicks, split by the page they came from (/lead sends people to /go after the form).
 $jumps = $landing ? [] : array_values(array_filter(read_tsv("$DIR/clicks.log", $from, $BOT), fn($j) => (preg_match('#/(lead|ct|signal)\b#i', $j['ref']) === 1) === $FORM));
 
-// Leads from the form pages, in one file; mentorship rows carry "mentor" in a 10th column.
+// Older /CT rows have no page column. Never attribute a landing signup to /CT.
 $LEADS = "$DIR/leads.csv";
 $leads = [];
-if (is_file($LEADS) && ($fh = fopen($LEADS, 'r'))) {
+if ($FORM && is_file($LEADS) && ($fh = fopen($LEADS, 'r'))) {
+  flock($fh, LOCK_SH);
   fgetcsv($fh);
-  while (($row = fgetcsv($fh)) !== false) if (count($row) >= 5 && substr($row[0], 0, 10) >= $from && (($row[9] ?? '') === 'mentor') === ($PG === 'mentor')) $leads[] = $row;
+  while (($row = fgetcsv($fh)) !== false) {
+    if (count($row) < 5 || substr($row[0], 0, 10) < $from) continue;
+    $page = ($row[9] ?? '') ?: 'lead';
+    if ($page === $PG) $leads[] = $row;
+  }
   fclose($fh);
+}
+if ($landing && ($_GET['export'] ?? '') === 'landing') {
+  header('Content-Type: text/csv; charset=utf-8');
+  header('Content-Disposition: attachment; filename="landing-' . $range . '-' . date('Y-m-d') . '.csv"');
+  echo "\xEF\xBB\xBF";
+  $out = fopen('php://output', 'w');
+  fputcsv($out, ['time','name','phone','birth_year','utm_source','utm_medium','utm_campaign','utm_content','utm_term']);
+  foreach ($leads as $l) {
+    $cells = array_map(fn($i) => $l[$i] ?? '', [0,1,2,4,5,10,7,6,11]);
+    fputcsv($out, array_map(fn($v) => preg_match('/^\s*[=+@-]/', $v) ? "'" . $v : $v, $cells));
+  }
+  fclose($out);
+  exit;
 }
 if (isset($_GET['export']) && $_GET['export'] === 'leads') {
   header('Content-Type: text/csv; charset=utf-8');
@@ -297,9 +315,10 @@ page_start('پنل آمار مونتانا'); ?>
 <div class="kpis">
   <div class="kpi"><b><?= fa_num($nv) ?></b><span>بازدید صفحه</span></div>
 <?php if ($FORM): ?>
-  <div class="kpi"><b><?= fa_num($nl) ?></b><span>فرم ثبت‌نام پر شده</span></div>
-  <div class="kpi"><b><?= fa_num($pct($nl, $nv)) ?>٪</b><span>نرخ ثبت‌نام</span></div>
-<?php else: ?>
+  <div class="kpi"><b><?= fa_num($nl) ?></b><span>ثبت‌نام جدید</span></div>
+  <div class="kpi"><b><?= $landing ? ($nv ? fa_num(round(100 * $nl / $nv, 2)) . "٪" : "—") : fa_num($pct($nl, $nv)) . "٪" ?></b><span>نرخ ثبت‌نام</span></div>
+<?php endif; ?>
+<?php if (!$FORM || $landing): ?>
   <div class="kpi"><b><?= fa_num($nj) ?></b><span><?= $landing ? 'بازدیدهای دارای کلیک کانال' : 'کلیک روی دکمه عضویت' ?></span></div>
   <div class="kpi"><b><?= fa_num($pct($nj, $nv)) ?>٪</b><span>نرخ کلیک عضویت</span></div>
 <?php endif; ?>
@@ -321,7 +340,7 @@ page_start('پنل آمار مونتانا'); ?>
 <div class="card">
   <?php if ($landing): ?>
   <h2>عملکرد تبلیغات</h2>
-  <p class="sub">هر بار بارگذاری صفحه یک بازدید است. نرخ کلیک بر اساس بازدیدهای دارای حداقل یک کلیک کانال محاسبه می‌شود. عضویت قطعی تلگرام قابل تشخیص نیست.</p>
+  <p class="sub">ثبت‌نام جدید یعنی شماره‌ای که اولین بار از لندینگ ثبت شده. نرخ ثبت‌نام از تقسیم این تعداد بر بازدیدهای ثبت‌شده به دست می‌آید. نرخ کلیک بر اساس بازدیدهای دارای حداقل یک کلیک کانال محاسبه می‌شود. عضویت قطعی تلگرام قابل تشخیص نیست.</p>
   <table><tr><th>منبع / کمپین</th><th>بازدید</th><th>بازدید با کلیک کانال</th><th>نرخ کلیک</th></tr>
   <?php foreach ($campaigns as $name => [$visits, $joined]): ?>
     <tr><td><?= h($name) ?></td><td><?= fa_num($visits) ?></td><td><?= fa_num($joined) ?></td><td><?= fa_num($pct($joined, $visits)) ?>٪</td></tr>
@@ -345,7 +364,7 @@ page_start('پنل آمار مونتانا'); ?>
     <?php foreach ($SECTIONS as $i => $lbl) echo bar($lbl, $reach[$i], max(1, $n), fa_num($pct($reach[$i], $n)) . '٪'); ?></div>
   <div class="card"><h2>چقدر مانده‌اند</h2><p class="sub">زمانی که صفحه واقعاً جلوی چشم بازدیدکننده بوده</p>
     <?php foreach ($tbuckets as $lbl => [$a, $b]) { $v = count(array_filter($S, fn($s) => $s['sec'] >= $a && $s['sec'] < $b)); echo bar($lbl, $v, max(1, $n), fa_num($pct($v, $n)) . '٪'); } ?></div>
-  <div class="card"><h2><?= $FORM ? 'کدام دکمه ثبت‌نام زده شده' : 'کدام دکمه عضویت زده شده' ?></h2><p class="sub">از <?= fa_num($joinVisits) ?> بازدیدی که روی دکمه عضویت زده‌اند</p>
+  <div class="card"><h2><?= $landing ? 'کلیک کانال به تفکیک دکمه' : ($FORM ? 'کدام دکمه ثبت‌نام زده شده' : 'کدام دکمه عضویت زده شده') ?></h2><p class="sub">از <?= fa_num($joinVisits) ?> بازدیدی که روی دکمه عضویت زده‌اند</p>
     <?php if (!$btn) echo '<p class="sub">هنوز کلیکی ثبت نشده.</p>'; foreach ($btn as $b => $v) echo bar($BUTTONS[$b] ?? ('دکمه ' . fa_num($b)), $v, max($btn)); ?></div>
   <div class="card"><h2>هر روز</h2>
     <table><tr><th>تاریخ</th><th>بازدید</th><th><?= $FORM ? 'ثبت‌نام' : 'کلیک عضویت' ?></th><th>نرخ</th></tr>
@@ -361,9 +380,11 @@ page_start('پنل آمار مونتانا'); ?>
   <table><tr><th>کمپین</th><th>ثبت‌نام</th></tr>
   <?php if (!$byCamp) echo '<tr><td colspan="2">هنوز ثبت‌نامی نیست.</td></tr>'; foreach (array_slice($byCamp, 0, 20, true) as $k => $v) echo '<tr><td class="ltr">' . h($k) . '</td><td>' . fa_num($v) . '</td></tr>'; ?></table></div>
 <div class="card"><h2>ثبت‌نام‌ها</h2>
-  <p class="sub"><?= fa_num($nl) ?> ثبت‌نام در این بازه. <?php if (is_file($LEADS)) echo '<a href="?export=leads">دانلود همه ثبت‌نام‌ها (فایل اکسل CSV)</a>'; ?></p>
-  <div style="overflow-x:auto"><table><tr><th>زمان</th><th>نام</th><th>موبایل</th><th>ایمیل</th><th>سال تولد</th><th>شهر</th><th>منبع (utm)</th></tr>
-  <?php foreach (array_slice(array_reverse($leads), 0, 200) as $l) echo '<tr><td class="ltr">' . h($l[0]) . '</td><td>' . h($l[1]) . '</td><td class="ltr">' . h($l[2]) . '</td><td class="ltr">' . h($l[3]) . '</td><td>' . h($l[4]) . '</td><td>' . h($l[12] ?? '') . '</td><td class="ltr">' . h(implode(' / ', array_filter([$l[5] ?? '', $l[10] ?? '', $l[7] ?? '', $l[6] ?? '', $l[11] ?? ''], 'strlen'))) . '</td></tr>'; ?></table></div></div>
+  <p class="sub"><?= fa_num($nl) ?> ثبت‌نام در این بازه. <?php if ($landing): ?>
+    <a href="?pg=landing&amp;r=<?= h((string)$range) ?>&amp;export=landing">دانلود ثبت‌نام‌های لندینگ در این بازه (CSV)</a>
+  <?php elseif (is_file($LEADS)): echo '<a href="?export=leads">دانلود همه ثبت‌نام‌ها (فایل اکسل CSV)</a>'; endif; ?></p>
+  <div style="overflow-x:auto"><table><tr><th>زمان</th><th>نام</th><th>موبایل</th><?php if (!$landing): ?><th>ایمیل</th><?php endif; ?><th>سال تولد</th><?php if (!$landing): ?><th>شهر</th><?php endif; ?><th>منبع (utm)</th></tr>
+  <?php foreach (array_slice(array_reverse($leads), 0, 200) as $l) echo '<tr><td class="ltr">' . h($l[0]) . '</td><td>' . h($l[1]) . '</td><td class="ltr">' . h($l[2]) . '</td>' . ($landing ? '' : '<td class="ltr">' . h($l[3]) . '</td>') . '<td>' . h($l[4]) . '</td>' . ($landing ? '' : '<td>' . h($l[12] ?? '') . '</td>') . '<td class="ltr">' . h(implode(' / ', array_filter([$l[5] ?? '', $l[10] ?? '', $l[7] ?? '', $l[6] ?? '', $l[11] ?? ''], 'strlen'))) . '</td></tr>'; ?></table></div></div>
 <?php endif; ?>
 <div class="card"><h2>گوگل شیت ثبت‌نام‌ها</h2>
   <p class="sub">ثبت‌نام‌های صفحه فرم علاوه بر این پنل، به این گوگل شیت هم فرستاده می‌شوند. آدرس Web app و توکن را از Apps Script همان شیت بردارید.</p>
