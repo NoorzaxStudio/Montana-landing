@@ -117,7 +117,8 @@ if (empty($_SESSION['ok'])) {
 if (($_GET['pg'] ?? '') === 'bot') { require __DIR__ . '/admin-bot.php'; exit; }
 // main landing, the mentorship page at /lead ("mentor") or the signal page now at /CT ("lead":
 // it was /lead until 2026-10-22, so its history in views-lead.log and engage.log keeps that name).
-$PG = in_array($_GET['pg'] ?? '', ['lead', 'mentor', 'en'], true) ? $_GET['pg'] : 'main';
+// "loc" is the Lord of Chart landing at /lord (Yektanet ads), which joins the Lord of Chart channel.
+$PG = in_array($_GET['pg'] ?? '', ['lead', 'mentor', 'en', 'loc'], true) ? $_GET['pg'] : 'main';
 $FORM = $PG === 'lead' || $PG === 'mentor';  // pages with the sign-up form
 $range = $_GET['r'] ?? '7';
 $ranges = ['1' => 'امروز', '7' => '۷ روز', '30' => '۳۰ روز', 'all' => 'همه'];
@@ -135,9 +136,9 @@ function read_tsv(string $f, string $from, string $bot): array {
   }
   return $out;
 }
-$views = read_tsv(['main' => "$DIR/views.log", 'lead' => "$DIR/views-lead.log", 'mentor' => "$DIR/views-mentorship.log", 'en' => "$DIR/views-en.log"][$PG], $from, $BOT);
+$views = read_tsv(['main' => "$DIR/views.log", 'lead' => "$DIR/views-lead.log", 'mentor' => "$DIR/views-mentorship.log", 'en' => "$DIR/views-en.log", 'loc' => "$DIR/views-lord.log"][$PG], $from, $BOT);
 // Telegram clicks, split by the page they came from (/lead sends people to /go after the form).
-$jumps = array_values(array_filter(read_tsv("$DIR/clicks.log", $from, $BOT), fn($j) => (preg_match('#/(lead|ct|signal)\b#i', $j['ref']) === 1) === $FORM));
+$jumps = array_values(array_filter(read_tsv("$DIR/clicks.log", $from, $BOT), fn($j) => preg_match('#/lord\b#i', $j['ref']) === 1 ? $PG === 'loc' : $PG !== 'loc' && (preg_match('#/(lead|ct|signal)\b#i', $j['ref']) === 1) === $FORM));
 
 // Leads from the form pages, in one file; mentorship rows carry "mentor" in a 10th column.
 $LEADS = "$DIR/leads.csv";
@@ -196,6 +197,11 @@ if ($PG === 'lead') {
   // The automatic-signal landing (signal.php), now at /CT.
   $SECTIONS = [1 => 'بالای صفحه (هیرو)', 2 => 'کارت‌های اثبات', 3 => 'استیتمنت و نظرات', 4 => 'مشکل کانال‌های سیگنال', 5 => 'سیگنال اتوماتیک', 6 => 'مونتانا و درباره من', 7 => 'فرم ثبت‌نام', 8 => 'پایین صفحه (فوتر)'];
   $BUTTONS = [1 => 'هیرو: می‌خوام شروع کنم', 2 => 'دکمه چسبان پایین موبایل: می‌خوام شروع کنم'];
+}
+if ($PG === 'loc') {
+  // The Lord of Chart landing (lord.php) at /lord.
+  $SECTIONS = [1 => 'بالای صفحه (هیرو)', 2 => 'چرا ربات', 3 => 'ویدیوی معرفی', 4 => 'سه قدم', 5 => 'نمونه سیگنال', 6 => 'سیگنال یا کپی خودکار', 7 => 'Myfxbook و رضایت اعضا', 8 => 'سوالات متداول', 9 => 'دعوت پایانی', 10 => 'پایین صفحه (فوتر)'];
+  $BUTTONS = [1 => 'هدر: عضویت در کانال', 2 => 'هیرو: عضویت رایگان', 3 => 'ویدیو: می‌خوام سیگنال‌ها رو بگیرم', 4 => 'نمونه سیگنال: عضویت', 5 => 'دو راه: ورود به کانال', 6 => 'دعوت پایانی: عضویت رایگان', 7 => 'دکمه چسبان پایین موبایل'];
 }
 if ($PG === 'mentor') {
   // The mentorship landing (mentorship.php) at /lead.
@@ -265,7 +271,7 @@ page_start('پنل آمار مونتانا'); ?>
 <div class="wrap">
 <header class="top">
   <div><div class="brand">MONTANA</div><h1>پنل آمار سایت</h1></div>
-  <div class="tabs"><?php foreach (['main' => 'صفحه اصلی', 'en' => 'انگلیسی (/en)', 'mentor' => 'منتورشیپ (/lead)', 'lead' => 'سیگنال (/CT)', 'bot' => 'ربات تلگرام'] as $k => $lbl) echo '<a class="' . ($k === $PG ? 'on' : '') . '" href="?pg=' . h($k) . '&r=' . h($range) . '">' . h($lbl) . '</a>'; ?></div>
+  <div class="tabs"><?php foreach (['main' => 'صفحه اصلی', 'en' => 'انگلیسی (/en)', 'mentor' => 'منتورشیپ (/lead)', 'lead' => 'سیگنال (/CT)', 'loc' => 'لرد او چارت (/lord)', 'bot' => 'ربات تلگرام'] as $k => $lbl) echo '<a class="' . ($k === $PG ? 'on' : '') . '" href="?pg=' . h($k) . '&r=' . h($range) . '">' . h($lbl) . '</a>'; ?></div>
   <div class="tabs"><?php foreach ($ranges as $k => $lbl) echo '<a class="' . ($k === $range ? 'on' : '') . '" href="?pg=' . h($PG) . '&r=' . h($k) . '">' . h($lbl) . '</a>'; ?>
     <a href="?logout=1">خروج</a></div>
 </header>
@@ -294,7 +300,7 @@ page_start('پنل آمار مونتانا'); ?>
     <a href="#" class="on" data-dev="m">موبایل (<?= fa_num(count($clkM)) ?> کلیک)</a>
     <a href="#" data-dev="d">دسکتاپ (<?= fa_num(count($clkD)) ?> کلیک)</a>
   </div>
-  <div class="heatwrap"><div class="heat" id="heat"><iframe id="pv" src="<?= ['main' => '/?preview=1', 'en' => '/en?preview=1', 'lead' => '/CT?preview=1', 'mentor' => '/lead?preview=1'][$PG] ?>" title="پیش‌نمایش صفحه" loading="lazy"></iframe><canvas id="cv"></canvas></div></div>
+  <div class="heatwrap"><div class="heat" id="heat"><iframe id="pv" src="<?= ['main' => '/?preview=1', 'en' => '/en?preview=1', 'lead' => '/CT?preview=1', 'mentor' => '/lead?preview=1', 'loc' => '/lord?preview=1'][$PG] ?>" title="پیش‌نمایش صفحه" loading="lazy"></iframe><canvas id="cv"></canvas></div></div>
   <div class="legend"><span>کم</span><i></i><span>زیاد</span></div>
 </div>
 
