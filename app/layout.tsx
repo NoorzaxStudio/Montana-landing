@@ -159,7 +159,7 @@ export default function RootLayout({
                   && !document.getElementById("ua-script-8v991D0o")) {
                 if (["montanafx.com", "www.montanafx.com"].includes(location.hostname)) {
                   var stats = document.createElement("script");
-                  stats.src = "/track.js?v=landing1";
+                  stats.src = "/track.js?v=landing2";
                   stats.async = true;
                   document.head.appendChild(stats);
                 }

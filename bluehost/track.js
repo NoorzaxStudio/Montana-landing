@@ -74,7 +74,7 @@
       var channel = 'a[href="https://t.me/traderr_Montana"]';
       if (a.matches(channel)) {
         join++;
-        joinBtn = Array.prototype.indexOf.call(document.querySelectorAll(channel), a) + 1;
+        joinBtn = Number(a.closest("#join-dialog")?.dataset.button) || Array.prototype.indexOf.call(document.querySelectorAll(channel), a) + 1;
         send("join");
       } else if (a.href === "https://t.me/Montanatraderr") {
         actions.support++; send("support");

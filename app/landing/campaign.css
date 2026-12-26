@@ -1385,3 +1385,4 @@
 #campaign .yk-local-ticker:hover>div{animation-play-state:paused}
 @keyframes yk-quote-flow{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){#campaign .yk-local-ticker>div{animation:none}}
+#campaign .gold-story .gold-trader{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 16px 38px #03142685,0 0 0 1px #90d9ff44}
