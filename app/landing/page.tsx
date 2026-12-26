@@ -1,3 +1,4 @@
+import { JoinButton, Registration } from "./registration";
 import { AccountChart } from "./account-chart";
 import { Testimonials } from "./testimonials";
 import type { Metadata } from "next";
@@ -28,6 +29,7 @@ export default function Campaign() {
       <Report />
       <Questions />
       <Footer />
+      <Registration />
     </div>
   );
 }
@@ -55,12 +57,7 @@ function Hero() {
           <nav>
             <a href="#process">نحوه کار ربات</a>
             <a href="#faq">سؤالات متداول</a>
-            <a
-              className="yk-tg"
-              href="https://t.me/traderr_Montana"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <JoinButton>
               <svg
                 width="24"
                 height="24"
@@ -71,7 +68,7 @@ function Hero() {
                 <path d="M21.7 3.4c.7-.2 1.2.3 1 1.5L19.3 21c-.2 1-1 1.1-1.8.6l-6.3-4.7c-.7-.5-.7-1 0-1.7l7.3-7.1c.4-.4.1-.6-.4-.3L8 14.2c-.7.5-1.3.6-2 .3l-4.4-1.4c-1-.4-1-1 .2-1.5Z" />
               </svg>
               عضویت رایگان در تلگرام
-            </a>
+            </JoinButton>
           </nav>
         </div>
       </header>
@@ -82,12 +79,7 @@ function Hero() {
             <h1><em>۸۲٪</em> معاملات بازارهای مالی رو ربات‌ها انجام میدن!</h1>
             <p className="gold-income">با ربات مونتانا روزانه <b>درآمد دلاری</b> داشته باش</p>
             <div className="gold-action">
-              <a
-                className="yk-tg"
-                href="https://t.me/traderr_Montana"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <JoinButton>
                 <svg
                   width="24"
                   height="24"
@@ -98,14 +90,22 @@ function Hero() {
                   <path d="M21.7 3.4c.7-.2 1.2.3 1 1.5L19.3 21c-.2 1-1 1.1-1.8.6l-6.3-4.7c-.7-.5-.7-1 0-1.7l7.3-7.1c.4-.4.1-.6-.4-.3L8 14.2c-.7.5-1.3.6-2 .3l-4.4-1.4c-1-.4-1-1 .2-1.5Z" />
                 </svg>
                 سیگنال رایگان طلا رو بگیر
-              </a>
+              </JoinButton>
               <div className="gold-note">بدون خرید اشتراک</div>
             </div>
 
           </article>
           <div className="gold-story">
             <p>شما با دو تا چشم، یه موس و یه فنجون قهوه وارد بازاری میشید که طرف مقابلتون الگوریتم‌هایی‌ان که نه می‌خوابن، نه می‌ترسن و در هر ثانیه هزاران داده رو تحلیل می‌کنن. <b>این رقابت منصفانه نیست!</b></p>
-            <SignalChart />
+            <Image
+              className="gold-trader"
+              src="/yektanet/trader-montana.gif"
+              width={960}
+              height={540}
+              unoptimized
+              preload
+              alt="ربات تریدر در حال بررسی نمودار قیمت طلا"
+            />
           </div>
         </div>
       </main>
@@ -342,12 +342,7 @@ function Report() {
             <h2>هر سیگنال رو تا نتیجه دنبال کن</h2>
             <p>توی کانال، پیام اولیه رو کنار گزارش خروج بذار و ببین معامله با سود بسته شده یا با ضرر.</p>
             <div className="yk-report-links">
-              <a
-                className="yk-tg"
-                href="https://t.me/traderr_Montana"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <JoinButton>
                 <svg
                   width="24"
                   height="24"
@@ -358,7 +353,7 @@ function Report() {
                   <path d="M21.7 3.4c.7-.2 1.2.3 1 1.5L19.3 21c-.2 1-1 1.1-1.8.6l-6.3-4.7c-.7-.5-.7-1 0-1.7l7.3-7.1c.4-.4.1-.6-.4-.3L8 14.2c-.7.5-1.3.6-2 .3l-4.4-1.4c-1-.4-1-1 .2-1.5Z" />
                 </svg>
                 دیدن سیگنال‌ها و نتایج در تلگرام
-              </a>
+              </JoinButton>
             </div>
           </div>
           <div>
@@ -405,45 +400,6 @@ function Footer() {
         </div>
       </footer>
     </>
-  );
-}
-
-function SignalChart() {
-  const values = [177,161,169,145,129,148,136,157,179,164,188,204,182,193,162,149,157,128,112,123,101,78,95,84,108,119,107,130,117,131];
-  return (
-    <div className="gold-chart">
-      <div className="gold-meta">
-        <span>نمونه سیگنال خرید</span>
-        <b dir="ltr"><i aria-hidden="true" />XAU/USD</b>
-      </div>
-      <svg viewBox="0 0 450 246" role="img" aria-label="نمودار فرضی طلا با حد سود بالاتر از نقطه ورود و حد ضرر پایین‌تر از آن">
-        <defs>
-          <pattern id="grid-gold" width="40" height="36" patternUnits="userSpaceOnUse">
-            <path d="M40 0H0V36" stroke="#90d5ff" opacity=".14" fill="none" />
-          </pattern>
-        </defs>
-        <rect width="450" height="246" fill="url(#grid-gold)" />
-        <path fill="#21e5ac" opacity=".10" d="M300 37H450V131H300Z"/>
-        <path fill="#ff7184" opacity=".10" d="M300 131H450V209H300Z"/>
-        {values.slice(1).map((v,i)=>{
-          const x=8+i*10.4, prev=values[i], color=v<prev?"#45e2be":"#ff7988";
-          return <g key={i} fill={color}>
-            <path stroke={color} strokeWidth="1.5" d={`M${x} ${Math.min(v,prev)-6-i%7}V${Math.max(v,prev)+5+i%9}`} />
-            <rect x={x-3.3} y={Math.min(prev,v)} width="6.6" height={Math.abs(v-prev)} rx="1"/>
-          </g>;
-        })}
-        {[[37,"حد سود","#55edbe"],[131,"ورود","#ffda82"],[209,"حد ضرر","#ff8998"]].map(([y,label,color])=>(
-          <g key={label} transform={`translate(0 ${y})`} style={{color:String(color)}}>
-            <path d="M0 0H450" stroke="currentColor" strokeDasharray="5 5" opacity=".67"/>
-            <rect x="352" y="-17" width="92" height="34" rx="8" fill="#102336" stroke="currentColor"/>
-            <text x="398" y="6" fill="currentColor" fontSize="17" fontWeight="bold" textAnchor="middle">{label}</text>
-          </g>
-        ))}
-        <circle className="gold-ping" cx="300" cy="131" r="13" fill="#ffd46a"/>
-        <circle cx="300" cy="131" r="5" fill="#ffd46a"/>
-      </svg>
-      <div className="gold-caption">مثال آموزشی برای آشنایی با پیام‌های کانال</div>
-    </div>
   );
 }
 
