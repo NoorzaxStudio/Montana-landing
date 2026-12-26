@@ -18,7 +18,7 @@ const symbols = [
   ["FOREXCOM:SPXUSD", "S&P 500"],
   ["FX:USDJPY", "دلار / ین"],
 ];
-function Ticker() {
+function Ticker({ prices }: { prices: PriceSnapshot | null }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const host = ref.current;
@@ -43,15 +43,38 @@ function Ticker() {
       box.textContent = "نوار بازار جهانی فعلاً در دسترس نیست.";
     };
     box.append(widget, script);
+    const ready = (event: MessageEvent) => {
+      if (event.origin === "https://www.tradingview-widget.com" &&
+          event.source === box.querySelector("iframe")?.contentWindow) {
+        host.classList.add("yk-ready");
+      }
+    };
+    window.addEventListener("message", ready);
     host.append(box);
-    return () => box.remove();
+    return () => {
+      window.removeEventListener("message", ready);
+      host.classList.remove("yk-ready");
+      box.remove();
+    };
   }, []);
   return (
+    <div className="yk-ticker-shell">
     <div
       ref={ref}
       className="yk-tape"
       aria-label="قیمت لحظه‌ای دارایی‌های جهانی"
     />
+    <div className="yk-local-ticker" aria-hidden="true">
+      <div>
+        {[0,1].map(n => <div key={n}>
+          {assets.map(([key,label]) => {
+            const price = prices?.[key];
+            return <span key={key} dir="rtl">{label} <b>{typeof price === "number" ? Math.round(price).toLocaleString("fa-IR") + " تومان" : "…"}</b></span>;
+          })}
+        </div>)}
+      </div>
+    </div>
+    </div>
   );
 }
 export function Markets() {
@@ -88,7 +111,7 @@ export function Markets() {
   }, []);
   return (
     <div className="yk-markets">
-      <Ticker />
+      <Ticker prices={prices} />
       <div className="yk-irr" aria-label="قیمت‌ها به تومان">
         {assets.map(([key, label]) => {
           const value = prices?.[key];

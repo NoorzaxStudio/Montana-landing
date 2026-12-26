@@ -1,3 +1,4 @@
+import { AccountChart } from "./account-chart";
 import { Testimonials } from "./testimonials";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -19,6 +20,7 @@ export default function Campaign() {
       <Hero />
       <Comparison />
       <Testimonials />
+      <Transparency />
       <Process />
       <Technology />
       <SignalDetails />
@@ -73,30 +75,13 @@ function Hero() {
           </nav>
         </div>
       </header>
-      <main>
-        <div className="yk-wrap">
+      <main className="gold-hero">
+        <div className="yk-wrap gold-layout">
           <article>
-            <strong>مونتانا | سیگنال‌های معاملاتی</strong>
-            <h1>
-              سیگنال‌های ربات مونتانا رو <br />
-              <em>رایگان توی تلگرام بگیر</em>
-            </h1>
-            <p>
-              ربات‌های ما بازار رو خودکار بررسی می‌کنن. وقتی شرایط معامله فراهم
-              می‌شه، نقطه ورود، حد ضرر و حد سود رو توی کانال می‌ذاریم.
-            </p>
-            <div className="yk-desktop">
-              <p>
-                عضویت و دریافت سیگنال رایگانه.{" "}
-                <a
-                  className="yk-proof"
-                  href={resultsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  نتایج مونتانا در Myfxbook
-                </a>
-              </p>
+            <strong>کانال رایگان سیگنال طلا در تلگرام</strong>
+            <h1><em>۸۲٪</em> معاملات بازارهای مالی رو ربات‌ها انجام میدن!</h1>
+            <p className="gold-income">با ربات مونتانا روزانه <b>درآمد دلاری</b> داشته باش</p>
+            <div className="gold-action">
               <a
                 className="yk-tg"
                 href="https://t.me/traderr_Montana"
@@ -112,16 +97,16 @@ function Hero() {
                 >
                   <path d="M21.7 3.4c.7-.2 1.2.3 1 1.5L19.3 21c-.2 1-1 1.1-1.8.6l-6.3-4.7c-.7-.5-.7-1 0-1.7l7.3-7.1c.4-.4.1-.6-.4-.3L8 14.2c-.7.5-1.3.6-2 .3l-4.4-1.4c-1-.4-1-1 .2-1.5Z" />
                 </svg>
-                عضویت رایگان در تلگرام
+                سیگنال رایگان طلا رو بگیر
               </a>
-              <div className="yk-handle" dir="ltr">
-                @traderr_Montana
-              </div>
+              <div className="gold-note">بدون خرید اشتراک</div>
             </div>
-            <small>
-              تصمیم معامله با خودته. هر معامله ریسک ضرر داره و سود تضمینی نیست.
-            </small>
+
           </article>
+          <div className="gold-story">
+            <p>شما با دو تا چشم، یه موس و یه فنجون قهوه وارد بازاری میشید که طرف مقابلتون الگوریتم‌هایی‌ان که نه می‌خوابن، نه می‌ترسن و در هر ثانیه هزاران داده رو تحلیل می‌کنن. <b>این رقابت منصفانه نیست!</b></p>
+            <SignalChart />
+          </div>
         </div>
       </main>
       <Markets />
@@ -145,7 +130,7 @@ function Comparison() {
             aria-label="مقایسه‌ی معامله‌گر دستی و ربات"
           >
             <div className="yk-vs-head" role="row">
-              <span role="columnheader"></span>
+              <span role="columnheader">موضوع</span>
               <span role="columnheader">شما</span>
               <span role="columnheader" className="yk-bot">
                 ربات
@@ -354,24 +339,9 @@ function Report() {
       <section className="yk-desktop yk-report">
         <div className="yk-wrap">
           <div>
-            <h2>هم سودها رو می‌بینی، هم ضررها رو</h2>
-            <p>
-              برای بررسی سود و ضرر حساب MontanaGold، گزارش معاملات رو در
-              Myfxbook ببین. برای دنبال کردن سیگنال‌ها و پیام‌های ورود و خروج هم
-              به کانال تلگرام سر بزن.
-            </p>
+            <h2>هر سیگنال رو تا نتیجه دنبال کن</h2>
+            <p>توی کانال، پیام اولیه رو کنار گزارش خروج بذار و ببین معامله با سود بسته شده یا با ضرر.</p>
             <div className="yk-report-links">
-              <a
-                className="yk-tg yk-results"
-                href={resultsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                مشاهده نتایج در Myfxbook{" "}
-                <span dir="ltr" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
               <a
                 className="yk-tg"
                 href="https://t.me/traderr_Montana"
@@ -389,29 +359,6 @@ function Report() {
                 </svg>
                 دیدن سیگنال‌ها و نتایج در تلگرام
               </a>
-              <a
-                className="yk-tg yk-support"
-                href="https://t.me/Montanatraderr"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg
-                  width="21"
-                  height="21"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M3 14v-3a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-5" />
-                  <rect x="3" y="11" width="4" height="7" rx="2" />
-                  <rect x="17" y="11" width="4" height="7" rx="2" />
-                </svg>
-                پشتیبانی
-              </a>
             </div>
           </div>
           <div>
@@ -420,9 +367,7 @@ function Report() {
               عضویت توی کانال و دریافت سیگنال‌ها رایگانه و حق اشتراک نداریم.
             </p>
             <p>
-              در مدل همکاری درصدی، ما در سودت سهیم می‌شیم. قبل از شروع همکاری
-              می‌تونی درصد سهم مونتانا، نحوه محاسبه سود و زمان تسویه رو از تیم
-              پشتیبانی بپرسی.
+              در مدل همکاری درصدی، ما در سودت سهیم می‌شیم. درصد سهم مونتانا، روش محاسبه سود و زمان تسویه رو قبل از شروع همکاری مشخص می‌کنیم.
             </p>
           </div>
         </div>
@@ -457,31 +402,72 @@ function Footer() {
       <footer>
         <div className="yk-wrap yk-row">
           مونتانا | کانال رایگان سیگنال
-          <a
-            className="yk-tg yk-support"
-            href="https://t.me/Montanatraderr"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg
-              width="21"
-              height="21"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M3 14v-3a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-5" />
-              <rect x="3" y="11" width="4" height="7" rx="2" />
-              <rect x="17" y="11" width="4" height="7" rx="2" />
-            </svg>
-            پشتیبانی
-          </a>
         </div>
       </footer>
     </>
+  );
+}
+
+function SignalChart() {
+  const values = [177,161,169,145,129,148,136,157,179,164,188,204,182,193,162,149,157,128,112,123,101,78,95,84,108,119,107,130,117,131];
+  return (
+    <div className="gold-chart">
+      <div className="gold-meta">
+        <span>نمونه سیگنال خرید</span>
+        <b dir="ltr"><i aria-hidden="true" />XAU/USD</b>
+      </div>
+      <svg viewBox="0 0 450 246" role="img" aria-label="نمودار فرضی طلا با حد سود بالاتر از نقطه ورود و حد ضرر پایین‌تر از آن">
+        <defs>
+          <pattern id="grid-gold" width="40" height="36" patternUnits="userSpaceOnUse">
+            <path d="M40 0H0V36" stroke="#90d5ff" opacity=".14" fill="none" />
+          </pattern>
+        </defs>
+        <rect width="450" height="246" fill="url(#grid-gold)" />
+        <path fill="#21e5ac" opacity=".10" d="M300 37H450V131H300Z"/>
+        <path fill="#ff7184" opacity=".10" d="M300 131H450V209H300Z"/>
+        {values.slice(1).map((v,i)=>{
+          const x=8+i*10.4, prev=values[i], color=v<prev?"#45e2be":"#ff7988";
+          return <g key={i} fill={color}>
+            <path stroke={color} strokeWidth="1.5" d={`M${x} ${Math.min(v,prev)-6-i%7}V${Math.max(v,prev)+5+i%9}`} />
+            <rect x={x-3.3} y={Math.min(prev,v)} width="6.6" height={Math.abs(v-prev)} rx="1"/>
+          </g>;
+        })}
+        {[[37,"حد سود","#55edbe"],[131,"ورود","#ffda82"],[209,"حد ضرر","#ff8998"]].map(([y,label,color])=>(
+          <g key={label} transform={`translate(0 ${y})`} style={{color:String(color)}}>
+            <path d="M0 0H450" stroke="currentColor" strokeDasharray="5 5" opacity=".67"/>
+            <rect x="352" y="-17" width="92" height="34" rx="8" fill="#102336" stroke="currentColor"/>
+            <text x="398" y="6" fill="currentColor" fontSize="17" fontWeight="bold" textAnchor="middle">{label}</text>
+          </g>
+        ))}
+        <circle className="gold-ping" cx="300" cy="131" r="13" fill="#ffd46a"/>
+        <circle cx="300" cy="131" r="5" fill="#ffd46a"/>
+      </svg>
+      <div className="gold-caption">مثال آموزشی برای آشنایی با پیام‌های کانال</div>
+    </div>
+  );
+}
+
+function Transparency() {
+  return (
+    <section id="transparency">
+      <div className="yk-wrap audit">
+        <div>
+          <span className="audit-heading">شفافیت عملکرد</span>
+          <h2>هم سودها رو ببین،<br /><em>هم افت سرمایه رو.</em></h2>
+          <p>گزارش حساب <bdi>MontanaGold</bdi> رو در <bdi>Myfxbook</bdi> باز کن. بازده هر ماه رو با ماه‌های قبل مقایسه کن و ببین حساب از بالاترین نقطه‌اش چقدر افت کرده.</p>
+          <a className="report-open" href={resultsUrl} target="_blank" rel="noopener noreferrer">مشاهده گزارش در Myfxbook ↗</a>
+          <small>عملکرد گذشته، سود آینده رو تضمین نمی‌کنه.</small>
+        </div>
+        <div className="report-panel">
+          <div className="report-title" dir="ltr"><b>MontanaGold</b><span>Myfxbook</span></div>
+          <AccountChart />
+          <dl>
+            <dt>Gain</dt><dd>بازده حساب</dd>
+            <dt>Drawdown</dt><dd>افت سرمایه از اوج قبلی</dd>
+            <dt>Monthly Analytics</dt><dd>سود و زیان ماهانه</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
   );
 }
